@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晶胞训练 · XT010–016</title>
+<style>
+*{box-sizing:border-box}body{--fg:#193648;--g:#006d66;--border:#c9dcd8;--muted:#4a6975;margin:0;background:#f3f7f6;color:var(--fg);font:15px/1.6 system-ui,"PingFang SC",sans-serif}main{max-width:1380px;padding:23px 3vw;margin:auto}a,summary,b{color:var(--g)}header,.line,.tools,.tabs,.bar,.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.bar,.head,.line{justify-content:space-between}header{font-size:13px;font-weight:600;letter-spacing:.1em;border-bottom:1px solid #a8c5c1;color:var(--g);padding-bottom:13px}.head{margin:19px 0}button,input{cursor:pointer;accent-color:var(--g);font:inherit}button{background:white;border:1px solid var(--border);color:var(--g);padding:7px 14px;border-radius:6px}button:hover{border-color:var(--g)}button[aria-pressed=true],#svg{background:var(--g);color:white;border-color:var(--g)}h1,h2{font-family:"Songti SC",serif;line-height:1.45;margin:0}h1{font-size:25px}h2{font-size:19px}small,.meta{color:var(--muted);font-size:13px}
+article{background:white;border-radius:10px;border:1px solid var(--border);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}section{padding:17px 20px;min-width:0}section+section{border-left:1px solid var(--border)}.line{min-height:35px}.line button{font-size:14px;padding:4px 11px}.tabs{gap:6px}.art{height:clamp(324px,33vw,455px);display:grid;place-items:center;margin:10px 0 6px}.art img,.art svg{width:100%;height:100%;min-height:0;object-fit:contain;user-select:none}.rot{cursor:grab;touch-action:none}.rot:active{cursor:grabbing}.note{font-size:14px;border-top:1px solid #e2edeb;margin:0;padding:13px 0 0;line-height:1.75;min-height:62px}#controls{grid-column:1/-1;padding:14px 20px;border-top:1px solid var(--border);font-size:14px}.tools{gap:17px}label{display:flex;gap:5px;align-items:center}input{margin:0}input[type=range]{width:90px}output{min-width:38px;color:var(--g);font-variant-numeric:tabular-nums}#export{gap:8px}details{font-size:14px;margin:18px 0 8px}summary{cursor:pointer;font-weight:600}details div{max-width:880px}a{text-underline-offset:3px}[hidden]{display:none!important}footer{color:var(--muted);font-size:13px}.title{font:600 13px Menlo,monospace;color:var(--g)}.info{display:flex;align-items:center;gap:12px}
+@media(max-width:940px){main{padding:16px}article{display:block}section+section{border:none;border-top:1px solid var(--border)}section,#controls{padding:13px}.art{height:clamp(235px,64vw,380px)}body[data-id="NT001"] .art{height:clamp(155px,39vw,350px)}.note{min-height:0}.head{margin:15px 0}h1{font-size:22px}.tools{gap:10px}.line{gap:7px}.tabs button{padding:6px 9px;font-size:13px}.line button{font-size:13px}.line h2{font-size:17px}header{letter-spacing:.03em}.info{gap:6px}}
+select{background:white;color:var(--g);font:inherit;border-radius:5px;border:1px solid var(--border);padding:5px 8px} 
+main{max-width:1340px}nav{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:17px 0 15px}nav button{display:flex;flex-direction:column;align-items:start;gap:3px;padding:9px 10px;font-size:13px;line-height:1.5}nav button em{font:600 12px Menlo,monospace;letter-spacing:.04em}nav button span{white-space:nowrap}.head{margin:12px 0}.art{height:clamp(300px,45vh,490px)}.note{min-height:42px}.warning{color:#87502c}#note{margin-top:14px;font-size:14px}.tools{gap:15px}#detail{margin-top:7px}#detail a{margin-right:18px}.head h1{font-family:system-ui,"PingFang SC";letter-spacing:.03em;font-size:22px;font-weight:550}#formula{font-family:"Times New Roman",serif;font-weight:400;font-size:24px}sub,sup{font-size:.67em;line-height:0}button[disabled]{cursor:default}input{accent-color:var(--g)}
+@media(max-width:1000px){nav{display:flex;overflow-x:auto;padding-bottom:4px}nav button{flex-shrink:0}.art{height:clamp(226px,63vw,380px)}.tools{gap:10px}#controls{gap:17px}.head h1{font-size:19px}.head{gap:2px}.note{min-height:0}main{padding:12px}#formula{font-size:21px}}
+#reflectionControl[hidden]{display:none}
+</style>
+<main><header><span>CHEM–DRAW NEO　 /　 03</span><span>晶胞训练　·　七题对照</span></header>
+<nav></nav>
+<div class="head"><h1 id="title"></h1><span id="formula"></span></div>
+<article>
+<section><div class="line"><h2>原始题图</h2><span class="title" id="number"></span></div>
+<div class="art"><img id="pic" alt="用户提供的题图"></div><p class="note" id="source"></p></section>
+<section><div class="line"><div class="tabs"><button id="paper">原题排版</button><button id="model">坐标视图</button><button id="side" hidden>换方向</button></div><div class="info"><button id="reset">复位</button></div></div>
+<div class="art" id="art"></div><p class="note" id="desc"></p></section>
+<div id="controls" class="bar"><div class="tools">
+<label>样式<select id="palette"><option value="0">原卷黑白</option><option value="1">彩色</option><option value="2">普通灰度</option></select></label><label id="reflectionControl">黑球反光<select id="reflection"><option value="soft">① 柔光</option><option value="gloss" selected>② 镜面</option><option value="muted">③ 弱光</option></select></label>
+<label>球径<input id="scale" type="range" min="55" max="115"><output></output></label>
+<label><input id="frame" type="checkbox">晶胞边界</label>
+<label><input id="links" type="checkbox">配位杆</label>
+<label><input id="legend" type="checkbox">标注</label></div>
+<div class="tools" id="export"><button id="svg">保存 SVG</button><button id="png">保存 PNG</button></div></div></article>
+<div id="note"></div><div id="detail" class="meta"></div>
+</main>
+<script>
+/*DATA*/
+const $=id=>document.getElementById(id),art=$('art');
+let sel=0,o,drag=null,raw;
+function typeset(s){
+ return s.replace(/[₀-₉]/g,c=>'<sub>'+(c.charCodeAt(0)-8320)+'</sub>')
+}
+catalog.forEach((t,i)=>{
+ const b=document.createElement('button');b.id=t.id;b.innerHTML='<em>'+t.id+'</em><span>'+typeset(t.formula)+'</span>';
+ b.onclick=()=>{choose(i);history.replaceState(null,'','#'+t.id)};document.querySelector('nav').appendChild(b)
+});
+function update(){
+ o.reflection=$('reflection').value;
+ $('reflectionControl').hidden=!(o.style!==1&&catalog[sel][o.style===0?'ink':'gray'].some(k=>['dark','black','charcoal','graphite'].includes(k)));
+ const t=catalog[sel],m=models[sel];raw=renderCell(t,m,o);art.innerHTML=raw;
+ art.classList.toggle('rot',!o.paper);
+ $('paper').setAttribute('aria-pressed',o.paper);$('model').setAttribute('aria-pressed',!o.paper);
+ $('side').hidden=o.paper||!m.alt;
+ $('links').parentNode.hidden=!m.links.length;
+ $('legend').parentNode.hidden=!o.paper&&sel===4;
+ for(let k of ['legend','links','frame'])$(k).checked=o[k];
+ $('scale').value=o.scale;$('scale').nextElementSibling.textContent=o.scale+'%';
+ $('desc').textContent=o.paper?'按题图排版。切换到坐标视图可拖动旋转。':(sel===6?'配体位置为估计值。':sel===4?'匿名示意模型。':sel===5?(o.side?'左图方向。':'右图方向。'):'')+'拖动旋转，复位回到初始角度。'
+}
+function reset(paper){o={style:+$('palette').value,paper,side:false,scale:100,az:0,el:0,frame:true,legend:true,links:true};update()}
+function choose(i){
+ sel=i;const t=catalog[i];catalog.forEach((v,j)=>$(v.id).setAttribute('aria-pressed',i===j));
+ $('title').textContent=(i+1)+'　'+t.name;
+ $('formula').innerHTML=typeset(t.formula);$('number').textContent=t.id;
+ $('pic').src='data:image/png;base64,'+pics[i];
+ $('source').textContent=t.status+'　·　'+t.source;
+ $('note').textContent=t.note;
+ $('detail').innerHTML=(t.url?'<a href="'+t.url+'">查看来源</a>':'')+(t.doi?'<a href="https://doi.org/'+t.doi+'">论文</a>':'')+'球径和颜色仅供示意。导出的单图不含页眉、编号及说明。';
+ reset(true);
+}
+for(let k of ['legend','links','frame'])$(k).onchange=e=>{o[k]=e.target.checked;update()};
+$('reset').onclick=()=>reset(o.paper);
+$('scale').oninput=e=>{o.scale=+e.target.value;update()};
+$('reflection').onchange=update;
+$('palette').onchange=e=>{o.style=+e.target.value;update()};
+$('model').onclick=()=>reset(false);$('paper').onclick=()=>reset(true);
+$('side').onclick=()=>{o.az=o.el=0;o.side=!o.side;update()};
+art.onpointerdown=e=>{if(o.paper)return;art.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,o.az,o.el]};
+art.onpointermove=e=>{if(!drag)return;o.az=drag[2]+(e.clientX-drag[0])*.42;o.el=drag[3]+(e.clientY-drag[1])*.42;update()};
+art.onlostpointercapture=art.onpointercancel=()=>drag=null;
+function suffix(){return $('reflectionControl').hidden||o.reflection===NEO_STYLE.reflection?'':'-'+$('reflection').selectedOptions[0].textContent.slice(2)}
+function filename(){return catalog[sel].id+'-'+(o.paper?'原题排版':'坐标视图')+'-'+palettes[o.style]+suffix()}
+function save(blob,name){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('svg').onclick=()=>save(new Blob([raw],{type:'image/svg+xml;charset=utf-8'}),filename()+'.svg');
+$('png').onclick=()=>{const img=new Image(),cv=document.createElement('canvas'),v=art.firstChild.viewBox.baseVal,name=filename();cv.width=3000;cv.height=Math.round(3000*v.height/v.width);img.onload=()=>{const c=cv.getContext('2d');c.fillStyle='white';c.fillRect(0,0,cv.width,cv.height);c.drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>save(b,name+'.png'))};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(raw)};
+$('reflection').value=NEO_STYLE.reflection;
+choose(Math.max(0,catalog.findIndex(t=>location.hash==='#'+t.id)))
+</script></html>

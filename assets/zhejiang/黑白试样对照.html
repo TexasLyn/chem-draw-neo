@@ -34,27 +34,15 @@ select{background:white;color:var(--g);font:inherit;border-radius:5px;border:1px
 <footer>原题排版采用题图球心与核对过的连接。坐标重建使用晶体数据，视角按题图拟合。球径仅供示意。</footer></main>
 <script>
 'use strict';
+const NEO_STYLE = {"inks":{"blue":["#def5ff","#78bbe3","#286d9f","#103b64"],"teal":["#e4fff7","#6bd1bf","#178577","#084e4e"],"orange":["#fff4cc","#ffbd57","#d37817","#8d450f"],"red":["#ffede6","#ff9c84","#d45541","#8a281f"],"violet":["#f3edff","#b1a1ed","#7254b6","#392b74"],"steel":["#eff9ff","#91b0c9","#46637e","#1f304b"],"white":["#ffffff","#f6fafc","#d2dee8","#8999ae"],"pink":["#ffeff5","#e69bbd","#b84e81","#74254b"],"dark":["#ffffff","#828282","#353535","#181818"],"mid":["#ffffff","#c0c0c0","#797979","#3d3d3d"],"light":["#ffffff","#f8f8f8","#d7d7d7","#999999"],"paper":["#ffffff","#ffffff","#ffffff","#eeeeee"]},"reflections":{"soft":{"x":52.4,"y":49,"base":40,"curve":[[0,237],[0.02,233],[0.04,225],[0.06,214],[0.08,202],[0.1,190],[0.12,178],[0.14,165],[0.16,150],[0.18,134],[0.2,119],[0.22,103],[0.24,89],[0.26,76],[0.28,68],[0.3,61],[0.34,51],[0.38,45],[0.42,42],[0.48,40],[0.75,40],[1,39]]},"gloss":{"x":52,"y":42,"base":12,"curve":[[0,253],[0.01,247],[0.02,224],[0.03,180],[0.04,141],[0.05,114],[0.06,99],[0.08,81],[0.1,70],[0.14,56],[0.18,47],[0.22,40],[0.26,34],[0.3,31],[0.38,26],[0.48,22],[0.55,19],[0.65,15],[0.75,13],[0.88,11],[1,10]]},"muted":{"x":51.5,"y":49,"base":34,"curve":[[0,191],[0.02,182],[0.04,163],[0.06,142],[0.08,122],[0.1,103],[0.12,90],[0.14,80],[0.16,71],[0.18,63],[0.2,54],[0.22,47],[0.24,42],[0.26,39],[0.3,36],[0.36,35],[0.5,34],[0.85,34],[1,33]]}},"reflection":"gloss","mirror":true,"font":"Times New Roman, Songti SC, serif","color":{"ink":"#203849","stroke":"#455e72","rod":"#95adbf","shine":"#dae7ef"},"gray":{"ink":"#252525","stroke":"#404040","rod":"#929292","shine":"#dadada"},"rodOutline":2,"rodWidthScale":1,"paper":{"crystal":"#191919","chain":"#1e1e1e","rod":"#565656"},"sites":{"XT009":[[0.31,"violet","mid"],[0.17,"blue","dark"],[0.215,"teal","paper"]],"NT001":[[0.51,"steel","dark"],[0.393,"orange","light"],[0.313,"teal","mid"],[0.3,"blue","paper"]]}};
+'use strict';
 // All coordinates in the drawing plane are in SVG units. Fractional coordinates are separate.
-const entries=[],register=(id,name,kind,desc,draw,options={})=>entries.push({id,name,kind,desc,draw,...options});
 const rad=Math.PI/180,round=x=>+x.toFixed(3),D=(x,y)=>Math.hypot(x[0]-y[0],x[1]-y[1]);
-const inks={
- blue:['#def5ff','#78bbe3','#286d9f','#103b64'],teal:['#e4fff7','#6bd1bf','#178577','#084e4e'],
- orange:['#fff4cc','#ffbd57','#d37817','#8d450f'],red:['#ffede6','#ff9c84','#d45541','#8a281f'],
- violet:['#f3edff','#b1a1ed','#7254b6','#392b74'],steel:['#eff9ff','#91b0c9','#46637e','#1f304b'],
- white:['#ffffff','#f6fafc','#d2dee8','#8999ae'],pink:['#ffeff5','#e69bbd','#b84e81','#74254b'],
- dark:['#ffffff','#828282','#353535','#181818'],mid:['#ffffff','#c0c0c0','#797979','#3d3d3d'],
- light:['#ffffff','#f8f8f8','#d7d7d7','#999999'],paper:['#ffffff','#ffffff','#ffffff','#eeeeee']};
-// Distances are fractions of the sphere radius. The black ball is one
-// continuous fill. The highlight and its penumbra share the same focus.
-const reflections={
- soft:{x:52.4,y:49,base:40,curve:[[0,237],[.02,233],[.04,225],[.06,214],[.08,202],[.1,190],[.12,178],[.14,165],[.16,150],[.18,134],[.2,119],[.22,103],[.24,89],[.26,76],[.28,68],[.3,61],[.34,51],[.38,45],[.42,42],[.48,40],[.75,40],[1,39]]},
- gloss:{x:52,y:42,base:12,curve:[[0,253],[.01,247],[.02,224],[.03,180],[.04,141],[.05,114],[.06,99],[.08,81],[.1,70],[.14,56],[.18,47],[.22,40],[.26,34],[.3,31],[.38,26],[.48,22],[.55,19],[.65,15],[.75,13],[.88,11],[1,10]]},
- muted:{x:51.5,y:49,base:34,curve:[[0,191],[.02,182],[.04,163],[.06,142],[.08,122],[.1,103],[.12,90],[.14,80],[.16,71],[.18,63],[.2,54],[.22,47],[.24,42],[.26,39],[.3,36],[.36,35],[.5,34],[.85,34],[1,33]]}
-};
+const {inks,reflections}=NEO_STYLE;
 class Pen{
- constructor(o){this.o=o;this.defs={};this.s='';this.ink=o.gray?'#252525':'#203849';this.stroke=o.gray?'#404040':'#455e72'}
+ constructor(o){this.o=o;this.defs={};this.s='';this.colors=o.gray?NEO_STYLE.gray:NEO_STYLE.color;this.ink=this.colors.ink;this.stroke=this.colors.stroke}
  darkFill(kind='black'){
-  const choice=Object.hasOwn(reflections,this.o.reflection)?this.o.reflection:'gloss';
+  const choice=Object.hasOwn(reflections,this.o.reflection)?this.o.reflection:NEO_STYLE.reflection;
   const {x,y,base,curve}=reflections[choice],id='reflect_'+choice+'_'+kind;
   if(!this.defs[id]){
    const lift={black:0,charcoal:15,graphite:28,dark:3}[kind]||0;
@@ -71,7 +59,7 @@ class Pen{
  }
  add(t){this.s+=t}
  fill(k,bw='dark',soft=false){
-  if(this.o.gray&&bw==='dark'&&!soft)return this.darkFill('dark');
+  if(NEO_STYLE.mirror&&this.o.gray&&bw==='dark'&&!soft)return this.darkFill('dark');
   const key=this.o.gray?bw:k,id=(soft?'cloud':'sphere')+key;
   if(!this.defs[id]){
    const c=inks[key],pos=soft?[0,.25,.63,1]:[0,.21,.65,1];
@@ -83,15 +71,16 @@ class Pen{
  line(a,b,w=2,col=this.stroke,dash=''){this.path('M'+a.map(round).join(' ')+' L'+b.map(round).join(' '),w,col,'none',dash?'stroke-dasharray="'+dash+'"':'')}
  rod(a,b,w=9){
   if(this.o.links===false)return;
-  this.line(a,b,w+2,this.ink);this.line(a,b,w,this.o.gray?'#929292':'#95adbf');
+  w*=NEO_STYLE.rodWidthScale;
+  this.line(a,b,w+NEO_STYLE.rodOutline,this.ink);this.line(a,b,w,this.colors.rod);
   const k=w*.18/D(a,b);if(!Number.isFinite(k))return;
   const tr=([x,y])=>[x+(b[1]-a[1])*k,y-(b[0]-a[0])*k];
-  this.line(tr(a),tr(b),.25*w,this.o.gray?'#dadada':'#dae7ef')
+  this.line(tr(a),tr(b),.25*w,this.colors.shine)
  }
  disk([x,y],r,fill,stroke='none',sw=0,attr=''){this.add('<circle cx="'+round(x)+'" cy="'+round(y)+'" r="'+round(r)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+attr+'/>')}
  ball(p,r,k,bw='dark',attr=''){this.disk(p,r,this.fill(k,bw),this.o.gray?'#292929':inks[k][3],Math.max(.95,r*.059),attr)}
  text([x,y],s,size=26,anchor='middle',italic=false,extra=''){
-  this.add('<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+this.ink+'" font-family="Times New Roman, Songti SC, serif" font-size="'+size+'" font-style="'+(italic?'italic':'normal')+'" '+extra+'>'+s.replace(/[₀-₉]/g,c=>'<tspan dy="'+size*.21+'" font-size="'+size*.7+'">'+(c.charCodeAt(0)-8320)+'</tspan><tspan dy="'+(-size*.21)+'"></tspan>').replace(/<\/tspan><tspan dy="([^"]+)"><\/tspan>(.)/g,'</tspan><tspan dy="$1">$2</tspan>')+'</text>')
+  this.add('<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+this.ink+'" font-family="'+NEO_STYLE.font+'" font-size="'+size+'" font-style="'+(italic?'italic':'normal')+'" '+extra+'>'+s.replace(/[₀-₉]/g,c=>'<tspan dy="'+size*.21+'" font-size="'+size*.7+'">'+(c.charCodeAt(0)-8320)+'</tspan><tspan dy="'+(-size*.21)+'"></tspan>').replace(/<\/tspan><tspan dy="([^"]+)"><\/tspan>(.)/g,'</tspan><tspan dy="$1">$2</tspan>')+'</text>')
  }
  legend(x,y,rows,step=47,sz=26){
   if(this.o.legend===false)return;
@@ -110,7 +99,7 @@ const PRINT={"XT009":{"points":[[195.45,119.89],[88.01,159.44],[195.47,347.49],[
 // Monochrome conventions for the two exam references. All marks are vector shapes.
 function pressArt(p,id,o,m,dots,links,width,height){
  const cr=id==='XT009',plate=PRINT[id],paper=o.paper;
- const ink=cr?'#191919':'#1e1e1e',sz=o.scale/100;
+ const ink=cr?NEO_STYLE.paper.crystal:NEO_STYLE.paper.chain,sz=o.scale/100;
  p.ink=ink;
  const radii=cr?[9.81,5.37,6.85]:[32.65,25.43,20.28,19.3];
  const unit=paper?1:dots[0].r/(radii[0]*sz);
@@ -133,7 +122,7 @@ function pressArt(p,id,o,m,dots,links,width,height){
    for(let j=0;j<8;j++)for(let a of [1,2,4])if(!(j&a))p.line(corners[j],corners[j+a],line,ink)
  }
  const stroke=paper?1:Math.min(1.1,unit);
- const bar=(a,b)=>{p.line(a,b,11.95*stroke,ink);p.line(a,b,8.55*stroke,'#565656')};
+ const bar=(a,b)=>{p.line(a,b,11.95*stroke,ink);p.line(a,b,8.55*stroke,NEO_STYLE.paper.rod)};
  const caps=[];
  for(const [idx,[i,j]] of links.entries()){
     let a=dots[i],b=dots[j];
@@ -157,7 +146,7 @@ function pressArt(p,id,o,m,dots,links,width,height){
  for(const [idx,v] of [...dots.entries()].sort((a,b)=>b[1].d-a[1].d))
     ball(v.pt,v.k,v.r,'data-atom="'+idx+'" data-kind="'+v.k+'"');
  for(const [a,b,c] of caps){
-    p.line(a,b,11.95*stroke,ink);p.line(a,c,8.55*stroke,'#565656')
+    p.line(a,b,11.95*stroke,ink);p.line(a,c,8.55*stroke,NEO_STYLE.paper.rod)
  }
  if(cr&&o.legend){
    const x=paper?502.65:width+26,y=paper?259.1:height/2-52.5;
@@ -202,8 +191,7 @@ function draw(id,opt={}){
  const o={paper:false,az:0,el:0,scale:100,frame:true,legend:true,caption:false,count:2,inner:false,gray:false,...opt};
  const cr=id==='XT009',data=DATA[id],m=(cr||o.paper)?data:data.models[o.count];
  const n=cr&&o.inner&&!o.paper?m.inner:m.pos.length,p=new Pen(o);
- const styles=cr?[[.31,'violet','mid'],[.17,'blue','dark'],[.215,'teal','paper']]:
-  [[.51,'steel','dark'],[.393,'orange','light'],[.313,'teal','mid'],[.30,'blue','paper']];
+ const styles=NEO_STYLE.sites[id];
  const a=o.az*rad,e=o.el*rad,c=Math.cos(a),s=Math.sin(a),f=Math.cos(e),h=Math.sin(e);
  const dots=m.pos.slice(0,n).map(([x,y,z],i)=>{
     const depth=x*s+z*c,point=o.paper?m.ref[i]:[x*c-z*s,y*f-depth*h];
@@ -290,8 +278,9 @@ $('paper').onclick=()=>reset(true);$('model').onclick=()=>reset();$('reset').onc
 art.onpointerdown=e=>{if(o.paper)return;art.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,o.az,o.el]};
 art.onpointermove=e=>{if(!drag)return;o.az=drag[2]+(e.clientX-drag[0])*.4;o.el=drag[3]+(e.clientY-drag[1])*.4;update()};
 art.onlostpointercapture=art.onpointercancel=()=>drag=null;
-function download(blob,ext){let a=document.createElement('a');a.download=id+(o.paper?'-原题排版':'-坐标重建')+'-'+$('palette').selectedOptions[0].textContent+(!o.gray||o.reflection==='gloss'?'':'-'+$('reflection').selectedOptions[0].textContent.slice(2))+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function download(blob,ext){let a=document.createElement('a');a.download=id+(o.paper?'-原题排版':'-坐标重建')+'-'+$('palette').selectedOptions[0].textContent+(!o.gray||o.reflection===NEO_STYLE.reflection?'':'-'+$('reflection').selectedOptions[0].textContent.slice(2))+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 $('svg').onclick=()=>download(new Blob([raw],{type:'image/svg+xml;charset=utf-8'}),'.svg');
 $('png').onclick=()=>{const img=new Image(),cv=document.createElement('canvas'),v=art.firstChild.viewBox.baseVal;cv.width=3000;cv.height=Math.round(3000*v.height/v.width);img.onload=()=>{const c=cv.getContext('2d');c.fillStyle='white';c.fillRect(0,0,cv.width,cv.height);c.drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>download(b,'.png'))};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(raw)};
+$('reflection').value=NEO_STYLE.reflection;
 choose(location.hash==='#NT001'?'NT001':'XT009')
 </script></html>

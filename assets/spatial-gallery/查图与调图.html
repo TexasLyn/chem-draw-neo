@@ -37,20 +37,32 @@ hr{border:none;border-top:1px solid var(--line);margin:16px 0}#reset{color:var(-
 </main>
 <script>
 'use strict';
+const NEO_STYLE = {"inks":{"blue":["#def5ff","#78bbe3","#286d9f","#103b64"],"teal":["#e4fff7","#6bd1bf","#178577","#084e4e"],"orange":["#fff4cc","#ffbd57","#d37817","#8d450f"],"red":["#ffede6","#ff9c84","#d45541","#8a281f"],"violet":["#f3edff","#b1a1ed","#7254b6","#392b74"],"steel":["#eff9ff","#91b0c9","#46637e","#1f304b"],"white":["#ffffff","#f6fafc","#d2dee8","#8999ae"],"pink":["#ffeff5","#e69bbd","#b84e81","#74254b"],"dark":["#ffffff","#828282","#353535","#181818"],"mid":["#ffffff","#c0c0c0","#797979","#3d3d3d"],"light":["#ffffff","#f8f8f8","#d7d7d7","#999999"],"paper":["#ffffff","#ffffff","#ffffff","#eeeeee"]},"reflections":{"soft":{"x":52.4,"y":49,"base":40,"curve":[[0,237],[0.02,233],[0.04,225],[0.06,214],[0.08,202],[0.1,190],[0.12,178],[0.14,165],[0.16,150],[0.18,134],[0.2,119],[0.22,103],[0.24,89],[0.26,76],[0.28,68],[0.3,61],[0.34,51],[0.38,45],[0.42,42],[0.48,40],[0.75,40],[1,39]]},"gloss":{"x":52,"y":42,"base":12,"curve":[[0,253],[0.01,247],[0.02,224],[0.03,180],[0.04,141],[0.05,114],[0.06,99],[0.08,81],[0.1,70],[0.14,56],[0.18,47],[0.22,40],[0.26,34],[0.3,31],[0.38,26],[0.48,22],[0.55,19],[0.65,15],[0.75,13],[0.88,11],[1,10]]},"muted":{"x":51.5,"y":49,"base":34,"curve":[[0,191],[0.02,182],[0.04,163],[0.06,142],[0.08,122],[0.1,103],[0.12,90],[0.14,80],[0.16,71],[0.18,63],[0.2,54],[0.22,47],[0.24,42],[0.26,39],[0.3,36],[0.36,35],[0.5,34],[0.85,34],[1,33]]}},"reflection":"gloss","mirror":false,"font":"Times New Roman, Songti SC, serif","color":{"ink":"#203849","stroke":"#455e72","rod":"#95adbf","shine":"#dae7ef"},"gray":{"ink":"#252525","stroke":"#404040","rod":"#929292","shine":"#dadada"},"rodOutline":2,"rodWidthScale":1,"legendScale":248,"bondWidth":3.6};
+'use strict';
 // All coordinates in the drawing plane are in SVG units. Fractional coordinates are separate.
-const entries=[],register=(id,name,kind,desc,draw,options={})=>entries.push({id,name,kind,desc,draw,...options});
 const rad=Math.PI/180,round=x=>+x.toFixed(3),D=(x,y)=>Math.hypot(x[0]-y[0],x[1]-y[1]);
-const inks={
- blue:['#def5ff','#78bbe3','#286d9f','#103b64'],teal:['#e4fff7','#6bd1bf','#178577','#084e4e'],
- orange:['#fff4cc','#ffbd57','#d37817','#8d450f'],red:['#ffede6','#ff9c84','#d45541','#8a281f'],
- violet:['#f3edff','#b1a1ed','#7254b6','#392b74'],steel:['#eff9ff','#91b0c9','#46637e','#1f304b'],
- white:['#ffffff','#f6fafc','#d2dee8','#8999ae'],pink:['#ffeff5','#e69bbd','#b84e81','#74254b'],
- dark:['#ffffff','#828282','#353535','#181818'],mid:['#ffffff','#c0c0c0','#797979','#3d3d3d'],
- light:['#ffffff','#f8f8f8','#d7d7d7','#999999'],paper:['#ffffff','#ffffff','#ffffff','#eeeeee']};
+const {inks,reflections}=NEO_STYLE;
 class Pen{
- constructor(o){this.o=o;this.defs={};this.s='';this.ink=o.gray?'#252525':'#203849';this.stroke=o.gray?'#404040':'#455e72'}
+ constructor(o){this.o=o;this.defs={};this.s='';this.colors=o.gray?NEO_STYLE.gray:NEO_STYLE.color;this.ink=this.colors.ink;this.stroke=this.colors.stroke}
+ darkFill(kind='black'){
+  const choice=Object.hasOwn(reflections,this.o.reflection)?this.o.reflection:NEO_STYLE.reflection;
+  const {x,y,base,curve}=reflections[choice],id='reflect_'+choice+'_'+kind;
+  if(!this.defs[id]){
+   const lift={black:0,charcoal:15,graphite:28,dark:3}[kind]||0;
+   const stops=curve.map(([t,v])=>{
+    // Keep the body tones of different species distinct. For continuous
+    // grayscale, retain an ambient falloff outside the specular lobe.
+    const ambient=kind==='dark'?26*(1-t*t):0;
+    const g=Math.round(v+(lift+ambient)*(255-v)/(255-base));
+    return '<stop offset="'+t+'" stop-color="rgb('+g+','+g+','+g+')"/>';
+   });
+   this.defs[id]='<radialGradient id="'+id+'" cx="'+x+'%" cy="'+y+'%" r="50%">'+stops.join('')+'</radialGradient>';
+  }
+  return 'url(#'+id+')';
+ }
  add(t){this.s+=t}
  fill(k,bw='dark',soft=false){
+  if(NEO_STYLE.mirror&&this.o.gray&&bw==='dark'&&!soft)return this.darkFill('dark');
   const key=this.o.gray?bw:k,id=(soft?'cloud':'sphere')+key;
   if(!this.defs[id]){
    const c=inks[key],pos=soft?[0,.25,.63,1]:[0,.21,.65,1];
@@ -62,15 +74,16 @@ class Pen{
  line(a,b,w=2,col=this.stroke,dash=''){this.path('M'+a.map(round).join(' ')+' L'+b.map(round).join(' '),w,col,'none',dash?'stroke-dasharray="'+dash+'"':'')}
  rod(a,b,w=9){
   if(this.o.links===false)return;
-  this.line(a,b,w+2,this.ink);this.line(a,b,w,this.o.gray?'#929292':'#95adbf');
+  w*=NEO_STYLE.rodWidthScale;
+  this.line(a,b,w+NEO_STYLE.rodOutline,this.ink);this.line(a,b,w,this.colors.rod);
   const k=w*.18/D(a,b);if(!Number.isFinite(k))return;
   const tr=([x,y])=>[x+(b[1]-a[1])*k,y-(b[0]-a[0])*k];
-  this.line(tr(a),tr(b),.25*w,this.o.gray?'#dadada':'#dae7ef')
+  this.line(tr(a),tr(b),.25*w,this.colors.shine)
  }
  disk([x,y],r,fill,stroke='none',sw=0,attr=''){this.add('<circle cx="'+round(x)+'" cy="'+round(y)+'" r="'+round(r)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+attr+'/>')}
  ball(p,r,k,bw='dark',attr=''){this.disk(p,r,this.fill(k,bw),this.o.gray?'#292929':inks[k][3],Math.max(.95,r*.059),attr)}
  text([x,y],s,size=26,anchor='middle',italic=false,extra=''){
-  this.add('<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+this.ink+'" font-family="Times New Roman, Songti SC, serif" font-size="'+size+'" font-style="'+(italic?'italic':'normal')+'" '+extra+'>'+s.replace(/[₀-₉]/g,c=>'<tspan dy="'+size*.21+'" font-size="'+size*.7+'">'+(c.charCodeAt(0)-8320)+'</tspan><tspan dy="'+(-size*.21)+'"></tspan>').replace(/<\/tspan><tspan dy="([^"]+)"><\/tspan>(.)/g,'</tspan><tspan dy="$1">$2</tspan>')+'</text>')
+  this.add('<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+this.ink+'" font-family="'+NEO_STYLE.font+'" font-size="'+size+'" font-style="'+(italic?'italic':'normal')+'" '+extra+'>'+s.replace(/[₀-₉]/g,c=>'<tspan dy="'+size*.21+'" font-size="'+size*.7+'">'+(c.charCodeAt(0)-8320)+'</tspan><tspan dy="'+(-size*.21)+'"></tspan>').replace(/<\/tspan><tspan dy="([^"]+)"><\/tspan>(.)/g,'</tspan><tspan dy="$1">$2</tspan>')+'</text>')
  }
  legend(x,y,rows,step=47,sz=26){
   if(this.o.legend===false)return;
@@ -83,10 +96,100 @@ class Pen{
  group(s,fn){this.add('<g transform="'+s+'">');fn();this.add('</g>')}
  finish(w,h,name){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+round(w*.13)+'mm" height="'+round(h*.13)+'mm" role="img" aria-label="'+name+'" stroke-linecap="round" stroke-linejoin="round"><defs>'+Object.values(this.defs).join('')+'</defs>'+this.s+'</svg>'}
 }
+
 function render(item,o={}){
  const opts={...item.defaults,...o},p=new Pen(opts),[w,h]=item.draw(p,opts);
- return p.finish(w,h,item.name).replace(/-?\d+\.\d{6,}/g,x=>String(+Number(x).toFixed(5)))
+ return p.finish(o.viewportWidth??w,h,o.figureName??item.name).replace(/-?\d+\.\d{6,}/g,x=>String(+Number(x).toFixed(5)))
 }
+// Projection from three basis vectors. Specify site roles and links, not just a distance threshold.
+const grid=[],corners=[];
+for(const x of [0,.5,1])for(const y of [0,.5,1])for(const z of [0,.5,1]){
+ const a=[x,y,z];grid.push(a);if(!a.includes(.5))corners.push(a)
+}
+function crystal(mode,spec){
+ return (p,o)=>{
+  const {sites,basis,types,edges}=spec;
+  const a=o.az*rad,e=o.el*rad,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e);
+  const project=v=>{
+   const [x,y,z]=[0,1,2].map(i=>basis.reduce((s,b,j)=>s+b[i]*(v[j]-.5),0));
+   const f=sa*x-ca*y;return [ca*x+sa*y,se*f-ce*z,ce*f+se*z]
+  };
+  const isTall=mode===7,mid=isTall?(o.inset===false?255:304):289,ht=isTall?610:550;
+  const scale=o.scale/100;
+  const span=sites.map(({p:v,k})=>[...project(v),types[k][1]*scale]);
+  for(const v of corners)span.push([...project(v),0]);
+  const zoom=Math.min((mid-(isTall&&o.inset!==false?175:22))/Math.max(...span.map(v=>Math.abs(v[0])+v[3])),(ht/2-20)/Math.max(...span.map(v=>Math.abs(v[1])+v[3])));
+  const xy=v=>{const [x,y,z]=project(v);return [mid+zoom*x,ht/2+zoom*y,z]};
+  const dots=sites.map(({p:v,k})=>({v,k,q:xy(v),r:types[k][1]*scale*zoom})),sorted=[...dots].sort((u,v)=>u.q[2]-v.q[2]);
+  if(o.frame!==false){
+   // In a skew lattice, use face normals to decide visibility.
+   const det=([x,y,z],[u,v,w],[i,j,k])=>x*(v*k-w*j)-y*(u*k-w*i)+z*(u*j-v*i);
+   const eye=[ce*sa,-ce*ca,se],volume=det(...basis);
+   const toward=basis.map((_,i)=>det(...basis.map((b,j)=>i===j?eye:b))/volume);
+   for(const [i,v] of corners.entries())for(const w of corners.slice(0,i)){
+    if(v.filter((x,j)=>x!==w[j]).length!==1)continue;
+    const u=xy(v),b=xy(w),hidden=v.every((x,k)=>x!==w[k]||(2*x-1)*toward[k]<-1e-10);
+    p.line(u.slice(0,2),b.slice(0,2),isTall?2.35:2.8,p.stroke,hidden&&o.hidden?'8 6':'')
+   }
+  }
+  if(o.links!==false)for(const [i,j,style] of edges){
+   const u=dots[i].q.slice(0,2),v=dots[j].q.slice(0,2);
+   if(NEO_STYLE.split&&style==='line'){
+    const mid=u.map((x,k)=>(x+v[k])/2);
+    const color=k=>{const t=types[dots[k].k];return inks[o.gray?t[3]:t[2]][2]};
+    p.line(u,v,NEO_STYLE.outerWidth,p.ink);p.line(u,mid,NEO_STYLE.innerWidth,color(i));p.line(mid,v,NEO_STYLE.innerWidth,color(j));
+    continue
+   }
+p.line(u,v,style==='dash'?2.4:NEO_STYLE.bondWidth,style==='dash'?(o.gray?'#383838':'#536977'):p.ink,style==='dash'?'6 7':'')
+  }
+  for(const u of sorted){
+   const [s,r,c,bw]=types[u.k];p.ball(u.q,u.r,c,bw,'data-site="'+u.v.join()+'" data-species="'+s+'"')
+  }
+  if(!isTall){
+   p.legend(621,ht/2-(types.length-1)*33,types.map(([s,r,c,bw])=>[s,Math.min(24,r*NEO_STYLE.legendScale),c,bw]),66,mode===0?31:36);
+   return [o.legend===false?578:mode===0?860:741,ht]
+  }
+  // Basal projection and matching axes. Opposite triplets share projected sites.
+  if(o.inset!==false){
+   const origin=[87,393];
+   for(const [j,txt] of ['a','b','c'].entries()){
+    const base=[.5,.5,.5];base[j]+=j===2?.28:1;
+    const [u,v]=project(base);
+    if(Math.hypot(u,v)<.19)continue;
+    p.arrow(origin,[origin[0]+u*56,origin[1]+v*56],3);
+    p.text([origin[0]+u*74,origin[1]+v*74+6],txt,28,'middle',true)
+   }
+   p.disk(origin,6,'white',p.ink,2);
+   const f=(x,y)=>[600+135*x-67.5*y,181-116.913*y];
+   for(const [i,j] of [[0,1],[1,3],[3,2],[2,0]])p.line(f(i>>1,i%2),f(j>>1,j%2),2.8);
+   for(const [x,y] of [[0,0],[0,1],[1,0],[1,1],[1/3,2/3],[2/3,1/3]]){
+    const q=f(x,y);p.ball(q,20,'orange','light');if(x===2/3)p.ball(q,13,'blue','dark')
+   }
+   p.arrow([596,329],[721,329]);p.arrow([596,329],[533.5,220.75]);
+   p.disk([596,329],6,'white',p.ink,2);p.disk([596,329],2,p.ink);
+   p.path('M637 329 A41 41 0 0 0 575.5 293.5',1.65);
+   p.text([635,274],'120°',26);p.text([738,338],'a',28,'middle',true);p.text([517,219],'b',28,'middle',true)
+  }
+  p.legend(590,406,types.map(([s,r,c,bw])=>[s,r*137,c,bw]),61,33);
+  return [o.inset===false&&o.legend===false?510:775,ht]
+ }
+}
+// Structural checks on user-provided schematics. No bonds inferred, no claim of chemical validity.
+function custom(spec){
+ const fail=t=>{throw new Error(t)},vector=v=>Array.isArray(v)&&v.length===3&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<=100);
+ if(!spec||!Array.isArray(spec.basis)||spec.basis.length!==3||!spec.basis.every(vector))fail('basis 需要三个三维基矢');
+ const [[a,b,c],[d,e,f],[g,h,i]]=spec.basis;
+ if(Math.abs(a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g))<1e-8)fail('三条基矢不能共面');
+ if(!Array.isArray(spec.types)||!spec.types.length||spec.types.length>7)fail('需要 1 至 7 类粒子');
+ for(const v of spec.types){
+  if(!Array.isArray(v)||v.length!==4||typeof v[0]!=='string'||!/^[A-Za-z0-9₀-₉⁺⁻()+·−-]{1,7}$/.test(v[0])||!Number.isFinite(v[1])||v[1]<=0||v[1]>1||!Object.hasOwn(inks,v[2])||!['dark','light','mid','paper'].includes(v[3])||typeof v[2]!=='string')fail('请核对图例、半径、颜色名称和灰阶');
+ }
+ if(!Array.isArray(spec.sites)||!spec.sites.length||spec.sites.length>500||!spec.sites.every(u=>u&&vector(u.p)&&Number.isInteger(u.k)&&u.k>=0&&u.k<spec.types.length))fail('请检查 sites 中的坐标和粒子类别序号');
+ if(!Array.isArray(spec.edges)||spec.edges.length>2000||!spec.edges.every(link=>Array.isArray(link)&&link.length===3&&link[0]!==link[1]&&link.slice(0,2).every(n=>Number.isInteger(n)&&n>=0&&n<spec.sites.length)&&['dash','line'].includes(link[2])))fail('edges 应按两个位点序号和线型填写');
+ return {id:'CUSTOM',kind:'晶胞',name:'自定义晶胞',spec,desc:'从本地坐标生成。只画指定的连接，未核验化学结构。',defaults:{az:23,el:16,scale:100,hidden:true},draw:crystal(0,spec)}
+}
+
+const entries=[],register=(id,name,kind,desc,draw,options={})=>entries.push({id,name,kind,desc,draw,...options});
 // The contour of a lobe is a closed cubic Bézier silhouette, not a probability-density computation.
 function lobe(p,x,y,ang,len,r,c='blue',gray='dark'){
  p.group('translate('+x+' '+y+') rotate('+ang+') scale('+len/100+' '+r/60+')',()=>{
@@ -175,11 +278,6 @@ register('MD006','二氧化碳电子式','分子模型','两组共用电子对�
  for(const x of [65,265])for(const y of [32,122])for(const d of [-11,11])p.disk([x+d,y],4,p.ink);
  return [330,154]
 });
-// Projection from three basis vectors. Specify site roles and links, not just a distance threshold.
-const grid=[],corners=[];
-for(const x of [0,.5,1])for(const y of [0,.5,1])for(const z of [0,.5,1]){
- const a=[x,y,z];grid.push(a);if(!a.includes(.5))corners.push(a)
-}
 const isfcc=p=>p.filter(t=>t===.5).length%2===0;
 function cellSpec(mode){
  const sites=[],edges=[],at=(p,k)=>sites.push({p,k})-1;
@@ -215,68 +313,6 @@ function cellSpec(mode){
  for(const {p,k} of sites)got[k]+=2**(-p.filter(v=>v===0||v===1).length);
  if(got.some((v,i)=>v!==expect[i])||new Set(sites.map(u=>u.p.join())).size!==sites.length)throw Error('site check');
  return {basis,sites,types,edges,expect}
-}
-function crystal(mode,spec){
- return (p,o)=>{
-  const {sites,basis,types,edges}=spec;
-  const a=o.az*rad,e=o.el*rad,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e);
-  const project=v=>{
-   const [x,y,z]=[0,1,2].map(i=>basis.reduce((s,b,j)=>s+b[i]*(v[j]-.5),0));
-   const f=sa*x-ca*y;return [ca*x+sa*y,se*f-ce*z,ce*f+se*z]
-  };
-  const isTall=mode===7,mid=isTall?(o.inset===false?255:304):289,ht=isTall?610:550;
-  const scale=o.scale/100;
-  const span=sites.map(({p:v,k})=>[...project(v),types[k][1]*scale]);
-  for(const v of corners)span.push([...project(v),0]);
-  const zoom=Math.min((mid-(isTall&&o.inset!==false?175:22))/Math.max(...span.map(v=>Math.abs(v[0])+v[3])),(ht/2-20)/Math.max(...span.map(v=>Math.abs(v[1])+v[3])));
-  const xy=v=>{const [x,y,z]=project(v);return [mid+zoom*x,ht/2+zoom*y,z]};
-  const dots=sites.map(({p:v,k})=>({v,k,q:xy(v),r:types[k][1]*scale*zoom})),sorted=[...dots].sort((u,v)=>u.q[2]-v.q[2]);
-  if(o.frame!==false){
-   // In a skew lattice, use face normals to decide visibility.
-   const det=([x,y,z],[u,v,w],[i,j,k])=>x*(v*k-w*j)-y*(u*k-w*i)+z*(u*j-v*i);
-   const eye=[ce*sa,-ce*ca,se],volume=det(...basis);
-   const toward=basis.map((_,i)=>det(...basis.map((b,j)=>i===j?eye:b))/volume);
-   for(const [i,v] of corners.entries())for(const w of corners.slice(0,i)){
-    if(v.filter((x,j)=>x!==w[j]).length!==1)continue;
-    const u=xy(v),b=xy(w),hidden=v.every((x,k)=>x!==w[k]||(2*x-1)*toward[k]<-1e-10);
-    p.line(u.slice(0,2),b.slice(0,2),isTall?2.35:2.8,p.stroke,hidden&&o.hidden?'8 6':'')
-   }
-  }
-  if(o.links!==false)for(const [i,j,style] of edges){
-   const u=dots[i].q.slice(0,2),v=dots[j].q.slice(0,2);
-   p.line(u,v,style==='dash'?2.4:3.6,style==='dash'?(o.gray?'#383838':'#536977'):p.ink,style==='dash'?'6 7':'')
-  }
-  for(const u of sorted){
-   const [s,r,c,bw]=types[u.k];p.ball(u.q,u.r,c,bw,'data-site="'+u.v.join()+'" data-species="'+s+'"')
-  }
-  if(!isTall){
-   p.legend(621,ht/2-(types.length-1)*33,types.map(([s,r,c,bw])=>[s,Math.min(24,r*248),c,bw]),66,mode===0?31:36);
-   return [o.legend===false?578:mode===0?860:741,ht]
-  }
-  // Basal projection and matching axes. Opposite triplets share projected sites.
-  if(o.inset!==false){
-   const origin=[87,393];
-   for(const [j,txt] of ['a','b','c'].entries()){
-    const base=[.5,.5,.5];base[j]+=j===2?.28:1;
-    const [u,v]=project(base);
-    if(Math.hypot(u,v)<.19)continue;
-    p.arrow(origin,[origin[0]+u*56,origin[1]+v*56],3);
-    p.text([origin[0]+u*74,origin[1]+v*74+6],txt,28,'middle',true)
-   }
-   p.disk(origin,6,'white',p.ink,2);
-   const f=(x,y)=>[600+135*x-67.5*y,181-116.913*y];
-   for(const [i,j] of [[0,1],[1,3],[3,2],[2,0]])p.line(f(i>>1,i%2),f(j>>1,j%2),2.8);
-   for(const [x,y] of [[0,0],[0,1],[1,0],[1,1],[1/3,2/3],[2/3,1/3]]){
-    const q=f(x,y);p.ball(q,20,'orange','light');if(x===2/3)p.ball(q,13,'blue','dark')
-   }
-   p.arrow([596,329],[721,329]);p.arrow([596,329],[533.5,220.75]);
-   p.disk([596,329],6,'white',p.ink,2);p.disk([596,329],2,p.ink);
-   p.path('M637 329 A41 41 0 0 0 575.5 293.5',1.65);
-   p.text([635,274],'120°',26);p.text([738,338],'a',28,'middle',true);p.text([517,219],'b',28,'middle',true)
-  }
-  p.legend(590,406,types.map(([s,r,c,bw])=>[s,r*137,c,bw]),61,33);
-  return [o.inset===false&&o.legend===false?510:775,ht]
- }
 }
 for(const [n,name,az,el,desc] of [
  [5,'顶点、面心与体心',17,12,'按图例区分 O、K、Cl。只标晶胞边界，不按距离补键。'],
@@ -392,21 +428,6 @@ register('NT003','CO 表面吸附','网络与界面','气相分子与吸附态�
  p.arrow([233,146],[358,196],3.1);p.text([300,145],'吸附',34,'middle',false,'transform="rotate(21 300 145)"');
  return [568,376]
 },{fixed:true});
-// Structural checks on user-provided schematics. No bonds inferred, no claim of chemical validity.
-function custom(spec){
- const fail=t=>{throw new Error(t)},vector=v=>Array.isArray(v)&&v.length===3&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<=100);
- if(!spec||!Array.isArray(spec.basis)||spec.basis.length!==3||!spec.basis.every(vector))fail('basis 需要三个三维基矢');
- const [[a,b,c],[d,e,f],[g,h,i]]=spec.basis;
- if(Math.abs(a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g))<1e-8)fail('三条基矢不能共面');
- if(!Array.isArray(spec.types)||!spec.types.length||spec.types.length>7)fail('需要 1 至 7 类粒子');
- for(const v of spec.types){
-  if(!Array.isArray(v)||v.length!==4||typeof v[0]!=='string'||!/^[A-Za-z0-9₀-₉⁺⁻()+·−-]{1,7}$/.test(v[0])||!Number.isFinite(v[1])||v[1]<=0||v[1]>1||!Object.hasOwn(inks,v[2])||!['dark','light','mid','paper'].includes(v[3])||typeof v[2]!=='string')fail('请核对图例、半径、颜色名称和灰阶');
- }
- if(!Array.isArray(spec.sites)||!spec.sites.length||spec.sites.length>500||!spec.sites.every(u=>u&&vector(u.p)&&Number.isInteger(u.k)&&u.k>=0&&u.k<spec.types.length))fail('请检查 sites 中的坐标和粒子类别序号');
- if(!Array.isArray(spec.edges)||spec.edges.length>2000||!spec.edges.every(link=>Array.isArray(link)&&link.length===3&&link[0]!==link[1]&&link.slice(0,2).every(n=>Number.isInteger(n)&&n>=0&&n<spec.sites.length)&&['dash','line'].includes(link[2])))fail('edges 应按两个位点序号和线型填写');
- return {id:'CUSTOM',kind:'晶胞',name:'自定义晶胞',spec,desc:'从本地坐标生成。只画指定的连接，未核验化学结构。',defaults:{az:23,el:16,scale:100,hidden:true},draw:crystal(0,spec)}
-}
-if(typeof module!=='undefined')module.exports={entries,render,custom};
 
 const $=s=>document.querySelector(s),art=$('#art'),q=$('#q');
 let item,o,raw,drag=null,filter='全部',gray=false,view=[];

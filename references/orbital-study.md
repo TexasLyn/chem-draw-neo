@@ -32,4 +32,4 @@ node 工作/orbital/build.cjs 重建
 node 工作/orbital/print.cjs 重建
 ~~~
 
-build.cjs 只需 Node.js。print.cjs 另需本地 Playwright 和 Chrome。只生成 SVG 与索引可执行 `node 工作/orbital/drawing.cjs 重建`。修改工作副本中的 drawing.cjs 和 layout.json，核对图册页码、编号及上下标。保留来图仅供对照，导出的 SVG 使用独立绘制的曲线和文本。
+build.cjs 只需 Node.js。print.cjs 另需本地 Playwright 和 Chrome。只生成 SVG 与索引可执行 `node 工作/orbital/drawing.cjs 重建`。画风参数见工作副本 style.json 中的 orbital、hybrid、molecular。修改版式时调整 drawing.cjs 和 layout.json，核对图册页码、编号及上下标。保留来图仅供对照，导出的 SVG 使用独立绘制的曲线和文本。

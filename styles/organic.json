@@ -1,0 +1,63 @@
+{
+  "structure": {
+    "bond": 5.15,
+    "size": 10.4,
+    "weight": 0.51,
+    "ink": "#000000",
+    "idSize": 10.7,
+    "inset": 0.139,
+    "shorten": 0.046,
+    "halfGap": 0.064,
+    "padX": 0.19,
+    "padY": 0.29
+  },
+  "route": {
+    "bond": 5.15,
+    "size": 10.4,
+    "weight": 0.51,
+    "ink": "#000000",
+    "idSize": 10.7,
+    "inset": 0.139,
+    "shorten": 0.046,
+    "halfGap": 0.064,
+    "padX": 0.19,
+    "padY": 0.29,
+    "arrowWeight": 0.5,
+    "conditionSize": 9.4
+  },
+  "mechanism": {
+    "bond": 5.15,
+    "size": 10.4,
+    "weight": 0.51,
+    "ink": "#000000",
+    "idSize": 10.7,
+    "inset": 0.139,
+    "shorten": 0.046,
+    "halfGap": 0.064,
+    "padX": 0.19,
+    "padY": 0.29,
+    "headScale": 0.93
+  },
+  "zh20": {
+    "bond": 3.1,
+    "tagSize": 8.25,
+    "size": 7.65,
+    "weight": 0.43,
+    "ink": "#000000",
+    "idSize": 8.2,
+    "inset": 0.159,
+    "shorten": 0.047,
+    "halfGap": 0.07,
+    "padX": 0.14,
+    "padY": 0.2,
+    "arrowWeight": 0.5,
+    "conditionSize": 7.18,
+    "arrowScale": 0.858
+  },
+  "atlas": {
+    "ink": "#142e38",
+    "accent": "#006c66",
+    "light": "#c3d6d4",
+    "sub": "#526a75"
+  }
+}

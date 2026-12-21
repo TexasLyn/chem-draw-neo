@@ -1,99 +1,59 @@
 #!/usr/bin/env python3
-"""Query or copy Neo examples without changing the installed originals."""
+"""Query frozen exports or create isolated, editable module workspaces."""
+
+import argparse
 from pathlib import Path
-import argparse,csv,shutil,json,unicodedata
-from xml.etree import ElementTree as ET
-base=Path(__file__).resolve().parents[1]/'assets'
-org=base/'organic'
-rows=list(csv.reader((org/'编号索引.csv').open(encoding='utf-8-sig')))[1:]
-xt=base/'cell-gallery'
-cells={c['id']:c for c in json.loads((xt/'晶胞坐标.json').read_text())}
-for ident,c in cells.items():rows.append([ident,c['name'],c['symbol'],'1','晶胞','80','72.8'])
-gallery=base/'spatial-gallery'
-spatial={e['id']:e for e in json.loads((gallery/'模型索引.json').read_text(encoding='utf-8'))}
-for ident,e in spatial.items():
- page={'EC':1,'MD':2,'XT':3 if ident<'XT008' else 4,'NT':5}[ident[:2]]
- svg=ET.parse(gallery/'彩色'/(ident+'.svg')).getroot()
- size=[svg.attrib[a][:-2] for a in ('width','height')]
- rows.append([ident,e['name'],'',str(page),e['kind'],*size])
-training=base/'training'
-plates=base/'training-gallery'
-cases={e['id']:e for e in json.loads((training/'catalog.json').read_text(encoding='utf8'))}
-for ident,e in cases.items():
- svg=ET.parse(plates/'原卷黑白'/(ident+'.svg')).getroot()
- size=[svg.attrib[a][:-2] for a in ('width','height')]
- page=1 if ident<'XT012' else 2 if ident<'XT014' else 3
- rows.append([ident,e['name'],e['formula'],str(page),'晶胞 '+e['alias'],*size])
-orbital_gallery=base/'orbital-gallery'
-orbitals={e['id']:e for e in json.loads((orbital_gallery/'编号索引.json').read_text(encoding='utf8'))}
-# Shared IDs retain both exports. Display the preferred textbook dimensions.
-positions={r[0]:i for i,r in enumerate(rows)}
-aliases={}
-for ident,e in orbitals.items():
- width=e['width']
- row=[ident,e['name'],'',str(e['page']),'教材'+e['category'],str(width),str(round(width*e['h']/e['w'],3))]
- aliases[ident]=e.get('keywords','')
- if ident in positions:
-  if ident not in spatial:raise ValueError('编号冲突 '+ident)
-  idx=positions[ident]
-  aliases[ident]+=' '+' '.join(rows[idx][1:5])
-  rows[idx]=row
- else:rows.append(row)
-def normalize(v):
- return ''.join(unicodedata.normalize('NFKC',v).casefold().split()).replace('【','[').replace('】',']')
-a=argparse.ArgumentParser(description='Chem Draw Neo · 编号查图与可编辑副本')
-a.add_argument('query',nargs='?',default='')
-a.add_argument('-o','--out',type=Path,help='新目录，提取单图或创建工作副本')
-a.add_argument('--work',choices=['organic','crystal','spatial','training','zhejiang','orbital'],help='复制一套可修改的源稿')
-args=a.parse_args()
-if args.work:
- if not args.out or args.query:a.error('--work 配合 -o 新目录使用，不加图号')
- src=base/('orbital-study' if args.work=='orbital' else args.work)
- if args.work in ('organic','zhejiang'):src=src/'源稿'
- args.out.mkdir(parents=True,exist_ok=False)
- shutil.copytree(src,args.out/('源稿' if args.work=='organic' else args.work))
- print(args.out.resolve());raise SystemExit()
-key=normalize(args.query)
-found=[r for r in rows if key in (normalize(r[0]),normalize(r[2]))] if key else []
-if not found and key in ('org','rx','ec','md','xt','nt','hy','vs'):
- found=[r for r in rows if normalize(r[0]).startswith(key)]
-found=found or [r for r in rows if key in normalize(' '.join(r[:5]+[aliases.get(r[0],'')]))]
-if not found:a.error('无匹配素材')
-for id_,name,k,pg,src,w,h in found:print(f'{id_}  {k or src:<12} {name}  {w} × {h} mm  p.{pg}')
+import sys
+import subprocess
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'core'))
+from workspace import REGISTRY, materialize, build
+
+parser = argparse.ArgumentParser(description='Chem Draw Neo · 编号查图与可编辑副本')
+parser.add_argument('query', nargs='?', default='')
+parser.add_argument('-o', '--out', type=Path, help='新目录，提取单图或创建工作副本')
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--modules', action='store_true', help='列出各套源稿和样式')
+mode.add_argument('--work', choices=REGISTRY, help='复制一套可修改的源稿')
+mode.add_argument(
+    '--build', choices=REGISTRY, help='复制源稿并在成图目录生成 SVG 和查图页'
+)
+parser.add_argument('--style', type=Path, help='仅对本次工作副本生效的 JSON 样式覆盖')
+args = parser.parse_args()
+module = args.work or args.build
+if args.style and not module:
+    parser.error('--style 只能与 --work 或 --build 配合使用，编号提取保留定稿')
+if args.modules:
+    if args.query or args.out:
+        parser.error('--modules 单独使用')
+    for name, spec in REGISTRY.items():
+        styles = spec['styles'] + list(spec.get('profiles', {}).values())
+        print(f"{name:10} {spec['name']}  {' / '.join(styles)}")
+    sys.exit()
+if args.out and args.out.exists():
+    parser.error('输出目录已存在，请指定新目录')
+if module:
+    if not args.out or args.query:
+        parser.error('--work 或 --build 配合 -o 新目录使用，不加图号')
+    folder = REGISTRY[module].get('folder', module)
+    try:
+        src = materialize(module, args.out / folder, args.style)
+        if args.build:
+            build(module, src, args.out / '成图')
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
+    print(args.out.resolve())
+    sys.exit()
+
+from catalog import lookup, export
+
+found = lookup(args.query)
+if not found:
+    parser.error('无匹配素材')
+for ident, name, key, page, src, w, h in found:
+    print(f'{ident}  {key or src:<12} {name}  {w} × {h} mm  p.{page}')
 if args.out:
- if len(found)!=1:a.error('请以图号或唯一的模板名提取')
- args.out.mkdir(parents=True,exist_ok=False)
- if id_ in orbitals:
-  kind=orbitals[id_]['category']
-  stem=id_+'-教材' if id_ in spatial else id_
-  shutil.copy2(orbital_gallery/kind/(id_+'.svg'),args.out/(stem+'.svg'))
-  if kind=='图版':
-   shutil.copy2(orbital_gallery/kind/(id_+'.pdf'),args.out/(stem+'.pdf'))
-   shutil.copy2(orbital_gallery/'高清图'/(id_+'.png'),args.out/(stem+'.png'))
-  if id_ not in spatial:raise SystemExit()
- if id_ in cases:
-  for palette in ('原卷黑白','彩色','普通灰度'):
-   for ext in ('.svg','.pdf','.png'):
-    shutil.copy2(plates/palette/(id_+ext),args.out/(id_+'-'+palette+ext))
-  for f in training.glob(id_+'*.json'):shutil.copy2(f,args.out)
-  (args.out/(id_+'-style.json')).write_text(json.dumps(cases[id_],ensure_ascii=False,indent=2),encoding='utf-8')
-  raise SystemExit()
- if id_ in spatial:
-  if id_ in ('XT009','NT001'):
-   for f in (base/'zhejiang'/'单图').glob(id_+'-原题排版-*'):
-    shutil.copy2(f,args.out/f.name.replace('排版-灰度','排版-普通灰度'))
-   for suffix in ('.json','-print.json'):
-    shutil.copy2(base/'zhejiang'/'源稿'/(id_+suffix),args.out/(id_+'-真题'+suffix))
-  if id_=='XT008':
-   shutil.copytree(base/'xt008',args.out/'结构核对')
-  for palette in ('彩色','灰度'):
-   for ext in ('.svg','.pdf'):
-    shutil.copy2(gallery/palette/(id_+ext),args.out/(id_+'-'+palette+ext))
-  (args.out/(id_+'.json')).write_text(json.dumps(spatial[id_],ensure_ascii=False,indent=2),encoding='utf-8')
-  raise SystemExit()
- if id_ in cells:
-  for f in xt.glob(id_+'-*.svg'):shutil.copy2(f,args.out)
-  (args.out/(id_+'.json')).write_text(json.dumps(cells[id_],ensure_ascii=False,indent=2))
-  raise SystemExit()
- for fmt in ('SVG','PDF','PNG'):
-  shutil.copy2(org/fmt/(id_+'-'+k+'.'+fmt.lower()),args.out)
+    if len(found) != 1:
+        parser.error('请以图号或唯一的模板名提取')
+    export(found[0], args.out)

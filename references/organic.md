@@ -19,8 +19,8 @@ cd 有机草稿
 ./源稿/重建.command
 ~~~
 
-工作副本在源稿的上一级生成整套图版，重建会更新该副本的同名输出。重建依赖本机 ReportLab、PyMuPDF、Times New Roman 和方正字体，字体路径在 artwork.py 与 zh20.py 中。单独改镇海题时可只取 zh20.py，在有 ReportLab 的 Python 下运行它，PDF 生成于该脚本上一级。首选使用已装依赖，重建脚本中有本机解释器路径。
+工作副本在源稿的上一级生成整套图版，重建会更新该副本的同名输出。重建依赖本机 ReportLab、PyMuPDF、Times New Roman 和方正字体，字体路径在 organic_pen.py 中。单独改镇海题时保留同目录的 organic_pen.py 和 style.json，在有 ReportLab 的 Python 下运行它，PDF 生成于该脚本上一级。首选使用已装依赖，重建脚本中有本机解释器路径。
 
 - **镇海样式**。zh20.py 的 first、second、third 分别控制三行位置，sacubitril 描述各节点。图幅 150 × 54.5 mm，键长 3.10 mm，线宽 0.43 磅，原子 7.65 磅，代号 8.25 磅。D 仅给分子式，试剂 M 保留字母。新题按实际条件宽度和骨架高度重排，不套用范例中的条件或物质。
-- **结构**。structures.json 的 lines 每项为两端坐标，labels 为横坐标、纵坐标、原子文字和锚点，以键长为单位，右下为正。start、end 将键对准首末字符，mid 居中。检查左端 H₂N、HO 和右端 NH₂、OH 的实际连接端。环内短线与外边平行，字面边界留空。artwork.py 的 Mol 控制骨架和断线，Art 以毫米组合文字与箭头。
+- **结构**。structures.json 的 lines 每项为两端坐标，labels 为横坐标、纵坐标、原子文字和锚点，以键长为单位，右下为正。start、end 将键对准首末字符，mid 居中。检查左端 H₂N、HO 和右端 NH₂、OH 的实际连接端。环内短线与外边平行，字面边界留空。organic_pen.py 的 Mol 控制骨架和断线，Art 以毫米组合文字与箭头。
 - **路线**。按整行最高、最低的基团定各行距离。条件上下分排，编号独居一行。折返要核对箭头方向，支路要逐条核对汇合关系。复杂图使用显式坐标和独立源稿。图库没有自动推断反应或任意分子自动排版的功能。

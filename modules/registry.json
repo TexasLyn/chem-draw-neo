@@ -1,0 +1,9 @@
+{
+  "organic": {"name":"有机结构与路线","folder":"源稿","command":["./重建.command"],"gallery":"organic","styles":["organic"],"shared":[]},
+  "crystal": {"name":"立方晶胞","gallery":"cell-gallery","styles":["crystal"],"shared":["runtime.cjs"]},
+  "spatial": {"name":"空间图与坐标导入","gallery":"spatial-gallery","styles":["pen","spatial"],"shared":["runtime.cjs","pen.js","projection.js"]},
+  "xt008": {"name":"XT008 配位晶胞","gallery":"xt008","styles":["pen","xt008"],"shared":["runtime.cjs","pen.js","projection.js"]},
+  "training": {"name":"晶胞七题","gallery":"training-gallery","styles":["pen","training"],"shared":["runtime.cjs","pen.js","expand_cell.py"]},
+  "zhejiang": {"name":"浙江晶胞与配位链","gallery":"zhejiang","styles":["pen","zhejiang"],"shared":["runtime.cjs","pen.js","expand_cell.py"]},
+  "orbital": {"name":"教材电子云、杂化与分子模型","gallery":"orbital-gallery","styles":["cloud"],"profiles":{"orbital":"orbital","hybrid":"hybrid","molecular":"molecular"},"shared":[]}
+}

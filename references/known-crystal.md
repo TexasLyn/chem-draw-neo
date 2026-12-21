@@ -25,7 +25,7 @@ python3 "$S/scripts/expand_cell.py" XT008.json 新模型
 
 ## 准备其他结构
 
-参照[输入示例](../assets/xt008/XT008.json)，从核实过的 CIF 整理 JSON。脚本使用 Python 3.9+ 标准库，不会直接解析任意 CIF。
+参照[输入示例](../modules/xt008/XT008.json)，从核实过的 CIF 整理 JSON。脚本使用 Python 3.9+ 标准库，不会直接解析任意 CIF。
 
 - `basis` 为实际三条晶格向量的直角坐标分量。长度与距离规则共用单位。按[导入格式](spatial.md)填写 `types`，名称按题图简化，半径只控制图示。
 - `asymmetric` 每行依次为类型序号、分数坐标、占位率。序号从 0 起。坐标可以用字符串保留分数。按 CIF 的同一原点与轴设置填入 `operations` 的全部对称操作，支持 x、y、z 与有理数的加减。已完整展开的数据只填恒等操作。先处理特殊位置的舍入误差。

@@ -1,0 +1,21 @@
+{
+  "reflection": "gloss",
+  "paper": {
+    "crystal": "#191919",
+    "chain": "#1e1e1e",
+    "rod": "#565656"
+  },
+  "sites": {
+    "XT009": [
+      [0.31, "violet", "mid"],
+      [0.17, "blue", "dark"],
+      [0.215, "teal", "paper"]
+    ],
+    "NT001": [
+      [0.51, "steel", "dark"],
+      [0.393, "orange", "light"],
+      [0.313, "teal", "mid"],
+      [0.3, "blue", "paper"]
+    ]
+  }
+}

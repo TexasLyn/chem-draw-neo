@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晶胞与配位链 · 浙江选考真题</title>
+<style>
+*{box-sizing:border-box}body{--fg:#193648;--g:#006d66;--border:#c9dcd8;--muted:#4a6975;margin:0;background:#f3f7f6;color:var(--fg);font:15px/1.6 system-ui,"PingFang SC",sans-serif}main{max-width:1380px;padding:23px 3vw;margin:auto}a,summary,b{color:var(--g)}header,.line,.tools,.tabs,.bar,.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.bar,.head,.line{justify-content:space-between}header{font-size:13px;font-weight:600;letter-spacing:.1em;border-bottom:1px solid #a8c5c1;color:var(--g);padding-bottom:13px}.head{margin:19px 0}button,input{cursor:pointer;accent-color:var(--g);font:inherit}button{background:white;border:1px solid var(--border);color:var(--g);padding:7px 14px;border-radius:6px}button:hover{border-color:var(--g)}button[aria-pressed=true],#svg{background:var(--g);color:white;border-color:var(--g)}h1,h2{font-family:"Songti SC",serif;line-height:1.45;margin:0}h1{font-size:25px}h2{font-size:19px}small,.meta{color:var(--muted);font-size:13px}
+article{background:white;border-radius:10px;border:1px solid var(--border);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}section{padding:17px 20px;min-width:0}section+section{border-left:1px solid var(--border)}.line{min-height:35px}.line button{font-size:14px;padding:4px 11px}.tabs{gap:6px}.art{height:clamp(324px,33vw,455px);display:grid;place-items:center;margin:10px 0 6px}.art img,.art svg{width:100%;height:100%;min-height:0;object-fit:contain;user-select:none}.rot{cursor:grab;touch-action:none}.rot:active{cursor:grabbing}.note{font-size:14px;border-top:1px solid #e2edeb;margin:0;padding:13px 0 0;line-height:1.75;min-height:62px}#controls{grid-column:1/-1;padding:14px 20px;border-top:1px solid var(--border);font-size:14px}.tools{gap:17px}label{display:flex;gap:5px;align-items:center}input{margin:0}input[type=range]{width:90px}output{min-width:38px;color:var(--g);font-variant-numeric:tabular-nums}#export{gap:8px}details{font-size:14px;margin:18px 0 8px}summary{cursor:pointer;font-weight:600}details div{max-width:880px}a{text-underline-offset:3px}[hidden]{display:none!important}footer{color:var(--muted);font-size:13px}.title{font:600 13px Menlo,monospace;color:var(--g)}.info{display:flex;align-items:center;gap:12px}
+@media(max-width:940px){main{padding:16px}article{display:block}section+section{border:none;border-top:1px solid var(--border)}section,#controls{padding:13px}.art{height:clamp(235px,64vw,380px)}body[data-id="NT001"] .art{height:clamp(155px,39vw,350px)}.note{min-height:0}.head{margin:15px 0}h1{font-size:22px}.tools{gap:10px}.line{gap:7px}.tabs button{padding:6px 9px;font-size:13px}.line button{font-size:13px}.line h2{font-size:17px}header{letter-spacing:.03em}.info{gap:6px}}
+select{background:white;color:var(--g);font:inherit;border-radius:5px;border:1px solid var(--border);padding:5px 8px} #reflectionControl[hidden]{display:none}
+</style>
+<main><header><span>CHEM–DRAW NEO　 /　 浙江选考</span><span>原卷黑白对照</span></header>
+<div class="head"><h1 id="title"></h1><div class="tabs"><button id="XT009">XT009　铬晶胞</button><button id="NT001">NT001　配位链</button></div></div>
+<article>
+<section><div class="line"><h2>原始题图</h2><span class="title" id="number"></span></div>
+<div class="art"><img id="pic1" src="data:image/png;base64,@XT009@" alt="第 17 题图"><img id="pic2" src="data:image/png;base64,@NT001@" alt="第 13 题图"></div><p class="note" id="prompt"></p></section>
+<section><div class="line"><div class="tabs"><button id="paper">原题排版</button><button id="model">坐标重建</button></div><div class="info"><small id="count"></small><button id="reset">复位</button></div></div>
+<div class="art rot" id="art"></div><p class="note" id="desc"></p></section>
+<div id="controls" class="bar"><div class="tools">
+<label id="subset"><input type="checkbox" id="inner">仅胞内和边界</label>
+<label id="steps">重复单元<input type="range" id="repeat" min="1" max="6"><output></output></label>
+<label>球径<input id="scale" type="range" min="55" max="118"><output></output></label>
+<label><input id="frame" type="checkbox">晶胞边界</label>
+<label><input id="legend" type="checkbox">图例</label>
+<label><input id="caption" type="checkbox">题号</label>
+<label>样式<select id="palette"><option value="print">原卷黑白</option><option value="gray">普通灰度</option><option value="color">彩色</option></select></label><label id="reflectionControl">黑球反光<select id="reflection"><option value="soft">① 柔光</option><option value="gloss" selected>② 镜面</option><option value="muted">③ 弱光</option></select></label></div>
+<div class="tools" id="export"><button id="svg">保存 SVG</button><button id="png">保存 PNG</button></div></div></article>
+<details id="details"><summary>物质、数据来源与建模说明</summary>
+<div id="crText"><p>CrCl₂·4H₂O　单斜晶系，P2₁/c。a = 5.904 Å，b = 7.339 Å，c = 8.347 Å，β = 110.1°。水分子用 O 的坐标表示。每个 Cr 的四个 O 和两个 Cl 分别距中心约 2.08 Å 和 2.76 Å。</p>
+<p>题图画出 8 个顶点与 2 个相对面心处的 Cr，按边界均摊得 2 个 Cr。题图中的 70 个球包括邻胞配体。仅显示晶胞内和边界时保留 24 个球，按均摊得 2 个 Cr、8 个 H₂O 和 4 个 Cl。</p>
+<p>按 10 个 Cr 的位置拟合正投影。与手工读取的截图球心相比，Cr、H₂O、Cl 的均方根偏差约为 3.6、6.8、9.6 像素。</p>
+<a href="https://onlinelibrary.wiley.com/doi/10.1002/zaac.19734020206">von Schnering 与 Brand，1973</a>　<a href="https://www.crystallography.net/cod/1527058.html">COD 1527058</a></div>
+<div id="znText"><p>(N₂H₅)₂Zn(SO₄)₂　三斜晶系，P−1。在这份晶体数据的轴设置中，沿 b 轴每 5.33 Å 平移一次。每对相邻 Zn 由两组硫酸根桥联。一个完整的 Zn 配位环境含四个 O 和两个 N。氢原子按题意省略。</p>
+<p>蓝灰、橙、青绿和蓝色球分别表示 Zn、S、O 和 N。① 标在与 Zn 直接相连的 N 上。右端 Zn 还连接下一单元的两个 O，增加单元数即可看到。仅显示一单元时，① 标在等价的 N 上。</p>
+<p>拟合使用两个 Zn、四个配位 O 和两个配位 N 的截图位置。与手工读取的截图球心相比，Zn、S、O、N 的均方根偏差约为 3.2、3.6、5.0、7.1 像素。</p>
+<a href="https://pubs.rsc.org/en/content/articlelanding/1961/JR/jr9610004177">Prout 与 Powell，1961</a>　<a href="https://www.crystallography.net/cod/1538503.html">COD 1538503</a></div></details>
+<footer>原题排版采用题图球心与核对过的连接。坐标重建使用晶体数据，视角按题图拟合。球径仅供示意。</footer></main>
+<script>
+/*MODEL*/
+const $=q=>document.getElementById(q),art=$('art');
+let id,o,raw,drag;
+const cr=()=>id==='XT009';
+const check=['frame','legend','caption','inner'];
+function update(){
+ o.reflection=$('reflection').value;
+ $('reflectionControl').hidden=!(o.gray);
+ const {svg,n,links}=draw(id,o);raw=svg;art.innerHTML=raw;
+ $('count').textContent=n+' 球 · '+links+' 杆';
+ $('paper').setAttribute('aria-pressed',o.paper);$('model').setAttribute('aria-pressed',!o.paper);
+ art.classList.toggle('rot',!o.paper);
+ for(let key of check)$(key).checked=o[key];
+ $('frame').parentElement.hidden=$('legend').parentElement.hidden=!cr();
+ $('subset').hidden=o.paper||!cr();$('steps').hidden=o.paper||cr();
+ $('scale').value=o.scale;$('scale').nextElementSibling.textContent=o.scale+'%';
+ $('repeat').value=o.count;$('repeat').nextElementSibling.textContent=o.count;
+ $('desc').textContent=o.paper?'按原题位置绘制，保留图内标注。切换到「坐标重建」可旋转查看结构。':cr()?(o.inner?'当前只保留晶胞内和边界上的球。被截断的短杆通向相邻晶胞。':'可拖动旋转。勾选「仅胞内和边界」后，对照观察哪些配体位于相邻晶胞。'):'可拖动旋转。调节重复单元数，观察右端新接入的两组桥联基团。① 始终跟随对应的氮原子。'
+}
+function reset(paper=false){o={paper,az:0,el:0,count:2,scale:100,inner:false,caption:paper,gray:$('palette').value!=='color',press:$('palette').value==='print',frame:true,legend:true};update()}
+function choose(k){
+ id=k;document.body.dataset.id=id;
+ for(let name of ['XT009','NT001'])$(name).setAttribute('aria-pressed',name===id);
+ $('title').textContent=cr()?'2024 年 1 月 · 第 17 题（1）':'2025 年 6 月 · 第 13 题';
+ $('number').textContent=id;
+ $('prompt').textContent=cr()?'原图保留了跨出晶胞边界的配体。对照角上的 Cr 和两个相对面上的 Cr，观察它们周围短杆的方向。':'原图用两端的省略号表示链继续延伸。留意右下方的 ①，氢原子按原题省略。';
+ $('details').open=false;$('pic1').hidden=$('crText').hidden=!cr();$('pic2').hidden=$('znText').hidden=cr();reset(true)
+}
+for(const key of ['XT009','NT001'])$(key).onclick=()=>{choose(key);history.replaceState(null,'','#'+key)};
+for(const key of check)$(key).onchange=e=>{o[key]=e.target.checked;update()};
+$('reflection').onchange=update;
+$('palette').onchange=e=>{o.gray=e.target.value!=='color';o.press=e.target.value==='print';update()};
+$('scale').oninput=e=>{o.scale=+e.target.value;update()};$('repeat').oninput=e=>{o.count=+e.target.value;update()};
+$('paper').onclick=()=>reset(true);$('model').onclick=()=>reset();$('reset').onclick=()=>reset(o.paper);
+art.onpointerdown=e=>{if(o.paper)return;art.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,o.az,o.el]};
+art.onpointermove=e=>{if(!drag)return;o.az=drag[2]+(e.clientX-drag[0])*.4;o.el=drag[3]+(e.clientY-drag[1])*.4;update()};
+art.onlostpointercapture=art.onpointercancel=()=>drag=null;
+function download(blob,ext){let a=document.createElement('a');a.download=id+(o.paper?'-原题排版':'-坐标重建')+'-'+$('palette').selectedOptions[0].textContent+(!o.gray||o.reflection===NEO_STYLE.reflection?'':'-'+$('reflection').selectedOptions[0].textContent.slice(2))+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('svg').onclick=()=>download(new Blob([raw],{type:'image/svg+xml;charset=utf-8'}),'.svg');
+$('png').onclick=()=>{const img=new Image(),cv=document.createElement('canvas'),v=art.firstChild.viewBox.baseVal;cv.width=3000;cv.height=Math.round(3000*v.height/v.width);img.onload=()=>{const c=cv.getContext('2d');c.fillStyle='white';c.fillRect(0,0,cv.width,cv.height);c.drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>download(b,'.png'))};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(raw)};
+$('reflection').value=NEO_STYLE.reflection;
+choose(location.hash==='#NT001'?'NT001':'XT009')
+</script></html>

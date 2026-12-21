@@ -26,6 +26,8 @@ input{accent-color:var(--brand);margin:0;cursor:pointer}input[type=range]{displa
 <footer><span>正投影 · 球径仅作示意　/　虚线表示背面棱</span><span id="info"></span></footer></main>
 <script>
 'use strict';
+const NEO_STYLE = {"palette":{"C":["#e9f6ff","#739abf","#345572","#14243d",0.051],"S":["#fff8be","#ffce56","#df8f13","#8d4a05",0.055],"Zn":["#d9f5ff","#65bbeb","#2273b4","#0c3a70",0.047],"Cl⁻":["#e4fff4","#67dbc0","#129486","#07595c",0.065],"Na⁺":["#f6f1ff","#b5a5ff","#7662c7","#402677",0.044],"Cs⁺":["#fff1d9","#ffac70","#e86b32","#93351e",0.081]},"gray":[["#ffffff","#d3d3d3","#aaaaaa","#585858"],["#efefef","#777777","#393939","#191919"]],"frame":"#45596a","hidden":"#798b99","rod":["#43586a","#9db1c1","#e3edf3"],"font":"Times New Roman,serif"};
+'use strict';
 // Conventional cubic cells. All sites in the closed unit cube are explicit.
 const grid=[],corners=[],fcc=[],tetra=[[1,1,1],[1,3,3],[3,1,3],[3,3,1]].map(p=>p.map(t=>t/4));
 for(const x of [0,.5,1])for(const y of [0,.5,1])for(const z of [0,.5,1]){
@@ -39,14 +41,7 @@ const cells=[
  {id:'XT003',name:'氯化钠',symbol:'NaCl',a:21,e:18,sites:[...site(fcc,'Cl⁻'),...site(grid.filter(p=>!fcc.includes(p)),'Na⁺')],d2:1/4,counts:{'Cl⁻':4,'Na⁺':4},pairs:54,ionic:true},
  {id:'XT004',name:'氯化铯',symbol:'CsCl',a:31,e:15,sites:[...site(corners,'Cl⁻'),...site([[.5,.5,.5]],'Cs⁺')],d2:3/4,counts:{'Cl⁻':1,'Cs⁺':1},pairs:8,ionic:true}
 ];
-const palette={
- C:['#e9f6ff','#739abf','#345572','#14243d',.051],
- S:['#fff8be','#ffce56','#df8f13','#8d4a05',.055],
- Zn:['#d9f5ff','#65bbeb','#2273b4','#0c3a70',.047],
- 'Cl⁻':['#e4fff4','#67dbc0','#129486','#07595c',.065],
- 'Na⁺':['#f6f1ff','#b5a5ff','#7662c7','#402677',.044],
- 'Cs⁺':['#fff1d9','#ffac70','#e86b32','#93351e',.081]
-};
+const palette=NEO_STYLE.palette;
 function check(c){
  const got={},coords=new Set();
  for(const {p,el} of c.sites){
@@ -75,7 +70,7 @@ function paint(c,o={}){
  const zoom=Math.min(485/(maxX+.1),386/(maxY+.1));
  const X=p=>+(500+zoom*p.x).toFixed(3),Y=p=>+(410+zoom*p.y).toFixed(3);
  const defs=[],atoms=c.sites.map(u=>({...project(u.p),el:u.el,r:palette[u.el][4]*(o.size??1)})).sort((a,b)=>a.d-b.d);
- const gray=[['#ffffff','#d3d3d3','#aaaaaa','#585858'],['#efefef','#777777','#393939','#191919']];
+ const gray=NEO_STYLE.gray;
  const colors=types.map((t,j)=>o.gray?gray[types.length===1?1:j]:palette[t]);
  colors.forEach(([hi,mid,lo,edge],j)=>{
   defs.push('<radialGradient id="s'+j+'" cx="34%" cy="28%" r="73%"><stop stop-color="'+hi+'"/><stop offset=".19" stop-color="'+mid+'"/><stop offset=".67" stop-color="'+lo+'"/><stop offset="1" stop-color="'+edge+'"/></radialGradient>')
@@ -104,9 +99,9 @@ function paint(c,o={}){
    const paths=layers[layer];
    const line=(color,width,dash='')=>'<path d="M'+X(u)+' '+Y(u)+' L'+X(w)+' '+Y(w)+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+dash+'/>';
    const seg=[];
-   if(!near)seg.push(line(hidden?'#798b99':'#45596a',hidden?2.3:2.75,hidden?'stroke-dasharray="10 8" stroke-dashoffset="'+(-t*Math.sqrt(L)*zoom)+'"':''));
+   if(!near)seg.push(line(hidden?NEO_STYLE.hidden:NEO_STYLE.frame,hidden?2.3:2.75,hidden?'stroke-dasharray="10 8" stroke-dashoffset="'+(-t*Math.sqrt(L)*zoom)+'"':''));
    else if(ionic)seg.push(line(o.gray?'#818181':'#8195a7',3.15));
-   else {seg.push(line('#43586a',10.6),line('#9db1c1',7.8),line('#e3edf3',3.2))}
+   else {seg.push(line(NEO_STYLE.rod[0],10.6),line(NEO_STYLE.rod[1],7.8),line(NEO_STYLE.rod[2],3.2))}
    paths.push({d,s:seg.join('')})
   }
  }
@@ -134,7 +129,7 @@ function paint(c,o={}){
  });
  if(o.legend!==false)types.forEach((el,i)=>{
   const x=500+(i-(types.length-1)/2)*176-30;
-  body+=sphere(x,863,19,i)+'<text fill="#192e3d" font-family="Times New Roman,serif" font-size="43" x="'+(x+34)+'" y="877">'+el+'</text>'
+  body+=sphere(x,863,19,i)+'<text fill="#192e3d" font-family="'+NEO_STYLE.font+'" font-size="43" x="'+(x+34)+'" y="877">'+el+'</text>'
  });
  const h=o.legend===false?820:910;
  if(o.gray)body=body.replace(/#[0-9a-f]{6}/gi,h=>{const g=Math.round(parseInt(h.slice(1,3),16)*.3+parseInt(h.slice(3,5),16)*.59+parseInt(h.slice(5),16)*.11);return '#'+g.toString(16).padStart(2,'0').repeat(3)});
