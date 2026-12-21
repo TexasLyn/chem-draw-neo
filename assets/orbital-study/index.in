@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>电子云、杂化与空间结构 · 教材图版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#192f3f;font:15px/1.5 system-ui,"PingFang SC",sans-serif}main{max-width:1480px;margin:auto;padding:22px 3vw}header,.row,nav,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #aec8cc;padding-bottom:14px}h1,h2,p{margin:0}h1{font:600 24px "Songti SC",serif}h2{font-size:19px;font-weight:600}b,small{color:#106977;font:600 13px Menlo,monospace}button,input,select{font:inherit;color:inherit;border-radius:6px;padding:7px 13px;border:1px solid #c5d6d9;background:white}button,select{cursor:pointer}button:hover{border-color:#107680}button.active,.solid{background:#096b75;border-color:#096b75;color:white}aside{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:17px 0}aside button{text-align:left;padding:9px 11px;font-size:14px}aside b{display:block;margin-bottom:5px}aside .active b{color:#ccf3f3}.row{margin:16px 0 12px}.panel,article{background:white;border:1px solid #d4e1e3;border-radius:10px;overflow:hidden}.pair{display:grid;grid-template-columns:1fr 1fr}.pair section+section{border-left:1px solid #dce6e8}section{padding:12px 15px}section>span{color:#57717c;font-size:13px}section img{width:100%;height:auto;display:block;margin:9px auto}.stack section+section{border-top:1px solid #dce6e8}.stack img{max-width:1140px}footer{padding:15px 2px;color:#516972}a{color:#076773;text-decoration:none}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}article{padding:14px;display:flex;flex-direction:column;gap:10px}article img{width:100%;height:165px;object-fit:contain;cursor:zoom-in}article .actions{margin-top:auto}article button{font-size:13px}article h2{font-weight:500;font-size:16px}dialog{width:min(90vw,960px);border:0;border-radius:10px;color:inherit;padding:20px}dialog img{width:100%;height:64vh;object-fit:contain}dialog::backdrop{background:#02263395}[hidden]{display:none!important}
+@media(max-width:990px){aside{grid-template-columns:repeat(4,1fr)}.pair{display:block}.pair section+section{border-left:0;border-top:1px solid #dce6e8}button,select{padding:6px 9px}.row{gap:8px}main{padding:16px}input{max-width:100%}}@media(max-width:650px){aside{display:flex;overflow:auto}aside button{flex-shrink:0}h1{font-size:22px}.actions{gap:6px}.actions button,.actions select{font-size:13px}.grid{grid-template-columns:1fr}section{padding:10px 5px}section span{padding-left:8px}}
+</style>
+<main><header><div><small>CHEM–DRAW NEO　 /　 04</small><h1>电子云、杂化与空间结构</h1></div><nav><button id="show">整图对照 · 8</button><button id="library">单件查图 · 37</button></nav></header>
+<div id="compare"><aside id="tabs"></aside><div class="row"><h2 id="heading"></h2><div class="actions"><select id="layout" aria-label="对照方式"><option value="pair">左右对照</option><option value="stack">上下对照</option><option value="only">仅看重绘</option></select><button id="svg" class="solid">保存 SVG</button><button id="png">保存 PNG</button></div></div>
+<div class="panel pair" id="pair"><section id="left"><span>来图</span><img id="original" alt="参考图"></section><section><span>矢量重绘</span><img id="render" alt="重绘图"></section></div>
+<footer><p id="hint"></p><small id="pageNum"></small></footer></div>
+<div id="parts" hidden><div class="row"><input id="query" aria-label="搜索素材" placeholder="编号、化学式或名称"><p id="count"></p></div><div class="grid" id="grid"></div></div>
+<dialog id="preview"><div class="row"><h2 id="caption"></h2><button id="close">关闭</button></div><img alt="放大查看" id="detail"></dialog>
+</main><script>
+const data=/*DATA*/;
+const $=k=>document.getElementById(k);
+const short=['HCl 与 Cl₂','π 键','氢分子','sp³ 杂化','sp 与 sp²','模型与杂化','结构对照','水与氨'];
+const notes=['HCl 保留单侧外瓣，Cl₂ 的小外瓣左右对称。','平面从两个核位穿过，遮住下瓣的一部分。','重叠阶段保留两个轮廓，成键后合成一个椭球。','上排四个轨道共用一条括线。虚线表示四面体的棱。','轨道框不加电子箭头。注意两排剩余 p 轨道的方向。','蓝色云瓣内的两个小球表示一对孤电子。','分别读取 VSEPR 模型和空间结构两列。','球棍的观察方向不变，右列隐藏孤电子对。'];
+const plates=data.filter(i=>i.category==='图版'),parts=data.filter(i=>i.category==='单件');
+let sel=0;
+function img(t){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t.svg)}
+function save(t,fmt){
+ const a=document.createElement('a');a.download=t.id+'.'+fmt;
+ function click(blob){const u=URL.createObjectURL(blob);a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000)}
+ if(fmt==='svg')return click(new Blob([t.svg],{type:'image/svg+xml;charset=utf-8'}));
+ const src=new Image();src.onload=()=>{const c=document.createElement('canvas');c.width=3000;c.height=Math.round(3000*t.h/t.w);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);c.toBlob(click)};src.src=img(t)
+}
+function show(i){
+ sel=i;const t=plates[i];$('heading').textContent=t.name;$('original').src='data:image/png;base64,'+t.ref;$('render').src=img(t);$('hint').textContent=notes[i];$('pageNum').textContent='0'+(i+1)+' / 08';
+ [...$('tabs').children].forEach((b,j)=>b.classList.toggle('active',j===i))
+}
+function mode(lib){
+ $('parts').hidden=!lib;$('compare').hidden=lib;$('library').classList.toggle('active',lib);$('show').classList.toggle('active',!lib);
+ history.replaceState(null,'','#'+(lib?'parts':plates[sel].id))
+}
+plates.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+t.id+'</b>'+short[i];b.onclick=()=>{show(i);mode(false)};$('tabs').append(b)});
+$('layout').onchange=()=>{const v=$('layout').value;$('pair').className='panel '+v;$('left').hidden=v==='only'};
+$('show').onclick=()=>mode(false);$('library').onclick=()=>mode(true);
+for(const k of ['svg','png'])$(k).onclick=()=>save(plates[sel],k);
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+function filter(){
+ const group=parts.filter(t=>norm([t.id,t.name,t.keywords].join(' ')).includes(norm($('query').value))).sort((a,b)=>Number(norm(b.id)===norm($('query').value))-Number(norm(a.id)===norm($('query').value)));
+ $('count').textContent=group.length+' 件　·　点击图形可放大';$('grid').replaceChildren();
+ group.forEach(t=>{
+  const box=document.createElement('article');box.innerHTML='<b>'+t.id+'</b><img alt="'+t.name+'"><h2>'+t.name+'</h2><div class="actions"><button>保存 SVG</button><button>保存 PNG</button></div>';
+  const pic=box.querySelector('img');pic.src=img(t);pic.onclick=()=>{$('caption').textContent=t.id+'　'+t.name;$('detail').src=pic.src;$('preview').showModal()};
+  box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>save(t,i?'png':'svg'));$('grid').append(box)
+ })
+}
+$('query').oninput=filter;$('close').onclick=()=>$('preview').close();
+filter();show(Math.max(0,plates.findIndex(t=>t.id===location.hash.slice(1))));mode(location.hash==='#parts')
+</script></html>

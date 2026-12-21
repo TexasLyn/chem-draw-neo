@@ -24,28 +24,53 @@ for ident,e in cases.items():
  size=[svg.attrib[a][:-2] for a in ('width','height')]
  page=1 if ident<'XT012' else 2 if ident<'XT014' else 3
  rows.append([ident,e['name'],e['formula'],str(page),'晶胞 '+e['alias'],*size])
+orbital_gallery=base/'orbital-gallery'
+orbitals={e['id']:e for e in json.loads((orbital_gallery/'编号索引.json').read_text(encoding='utf8'))}
+# Shared IDs retain both exports. Display the preferred textbook dimensions.
+positions={r[0]:i for i,r in enumerate(rows)}
+aliases={}
+for ident,e in orbitals.items():
+ width=e['width']
+ row=[ident,e['name'],'',str(e['page']),'教材'+e['category'],str(width),str(round(width*e['h']/e['w'],3))]
+ aliases[ident]=e.get('keywords','')
+ if ident in positions:
+  if ident not in spatial:raise ValueError('编号冲突 '+ident)
+  idx=positions[ident]
+  aliases[ident]+=' '+' '.join(rows[idx][1:5])
+  rows[idx]=row
+ else:rows.append(row)
 def normalize(v):
  return ''.join(unicodedata.normalize('NFKC',v).casefold().split()).replace('【','[').replace('】',']')
 a=argparse.ArgumentParser(description='Chem Draw Neo · 编号查图与可编辑副本')
 a.add_argument('query',nargs='?',default='')
 a.add_argument('-o','--out',type=Path,help='新目录，提取单图或创建工作副本')
-a.add_argument('--work',choices=['organic','crystal','spatial','training','zhejiang'],help='复制一套可修改的源稿')
+a.add_argument('--work',choices=['organic','crystal','spatial','training','zhejiang','orbital'],help='复制一套可修改的源稿')
 args=a.parse_args()
 if args.work:
  if not args.out or args.query:a.error('--work 配合 -o 新目录使用，不加图号')
- src=base/args.work
+ src=base/('orbital-study' if args.work=='orbital' else args.work)
  if args.work in ('organic','zhejiang'):src=src/'源稿'
  args.out.mkdir(parents=True,exist_ok=False)
  shutil.copytree(src,args.out/('源稿' if args.work=='organic' else args.work))
  print(args.out.resolve());raise SystemExit()
 key=normalize(args.query)
 found=[r for r in rows if key in (normalize(r[0]),normalize(r[2]))] if key else []
-found=found or [r for r in rows if key in normalize(' '.join(r[:5]))]
+if not found and key in ('org','rx','ec','md','xt','nt','hy','vs'):
+ found=[r for r in rows if normalize(r[0]).startswith(key)]
+found=found or [r for r in rows if key in normalize(' '.join(r[:5]+[aliases.get(r[0],'')]))]
 if not found:a.error('无匹配素材')
 for id_,name,k,pg,src,w,h in found:print(f'{id_}  {k or src:<12} {name}  {w} × {h} mm  p.{pg}')
 if args.out:
  if len(found)!=1:a.error('请以图号或唯一的模板名提取')
  args.out.mkdir(parents=True,exist_ok=False)
+ if id_ in orbitals:
+  kind=orbitals[id_]['category']
+  stem=id_+'-教材' if id_ in spatial else id_
+  shutil.copy2(orbital_gallery/kind/(id_+'.svg'),args.out/(stem+'.svg'))
+  if kind=='图版':
+   shutil.copy2(orbital_gallery/kind/(id_+'.pdf'),args.out/(stem+'.pdf'))
+   shutil.copy2(orbital_gallery/'高清图'/(id_+'.png'),args.out/(stem+'.png'))
+  if id_ not in spatial:raise SystemExit()
  if id_ in cases:
   for palette in ('原卷黑白','彩色','普通灰度'):
    for ext in ('.svg','.pdf','.png'):

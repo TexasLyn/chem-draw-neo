@@ -379,4 +379,20 @@ piece('HY001-A','sp 杂化 · 轨道框',1230,133,()=>hybridPanel(1,true),150);
 piece('HY002-A','sp² 杂化 · 轨道框',1260,133,()=>at(0,-351.4,1,()=>hybridPanel(2,true)),150);
 piece('HY003-C','四面体 · 109°28′',264,264,()=>hybrid3(-140,149,true,false),40);
 piece('VS-LP','孤电子对',50,74,()=>at(25,67,1,()=>lone(0,-55)),12);
+// The CLI and the atlas share one page map.
+const layout=require('./layout.json');
+const aliases={
+ 'EC008-009':'s-p p-p 轴向重叠 σ键', EC007:'氢分子 s-s σ键', EC010:'p-p 侧向重叠',
+ 'HY001-002':'180° 120° 轨道框', HY003:'四面体 109°28′',
+ 'HY003-C':'sp³ 杂化', VS001:'CO₂ SO₂ SO₃ H₂O NH₃ CH₄',
+ VS002:'CO₂ SO₂ CO₃²⁻ CH₄ 价层电子对', VS003:'VSEPR H₂O NH₃ 孤电子对'
+};
+layout.forEach(([,rows],page)=>rows.flat().forEach(i=>{
+ const entry=entries[i];
+ if(!entry||entry.page)throw Error('Invalid atlas slot '+i);
+ entry.page=page+1;
+ const extra=[aliases[entry.id],entry.id.startsWith('VS')?'VSEPR':'',entry.id.startsWith('EC')?'电子云':'',entry.id.startsWith('MD')?'分子模型':''].filter(Boolean);
+ if(extra.length)entry.keywords=extra.join(' ');
+}));
+if(entries.some(t=>!t.page)||new Set(entries.map(t=>t.id)).size!==entries.length)throw Error('Incomplete or duplicate atlas IDs');
 fs.writeFileSync(path.join(target,'编号索引.json'),JSON.stringify(entries,null,2));

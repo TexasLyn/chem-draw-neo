@@ -1,0 +1,443 @@
+[
+  {
+    "id": "EC008-009",
+    "name": "HCl 与 Cl₂ 的共价单键",
+    "w": 1380,
+    "h": 498,
+    "category": "图版",
+    "width": 156,
+    "page": 1,
+    "keywords": "s-p p-p 轴向重叠 σ键 电子云"
+  },
+  {
+    "id": "EC010",
+    "name": "p–p 侧向重叠与 π 键",
+    "w": 1442,
+    "h": 248,
+    "category": "图版",
+    "width": 156,
+    "page": 1,
+    "keywords": "p-p 侧向重叠 电子云"
+  },
+  {
+    "id": "EC007",
+    "name": "H₂ 的共价键",
+    "w": 1274,
+    "h": 222,
+    "category": "图版",
+    "width": 156,
+    "page": 1,
+    "keywords": "氢分子 s-s σ键 电子云"
+  },
+  {
+    "id": "HY003",
+    "name": "sp³ 杂化轨道",
+    "w": 1152,
+    "h": 748,
+    "category": "图版",
+    "width": 135,
+    "page": 2,
+    "keywords": "四面体 109°28′"
+  },
+  {
+    "id": "HY001-002",
+    "name": "sp 杂化和 sp² 杂化",
+    "w": 1344,
+    "h": 764,
+    "category": "图版",
+    "width": 156,
+    "page": 3,
+    "keywords": "180° 120° 轨道框"
+  },
+  {
+    "id": "VS001",
+    "name": "VSEPR 模型与杂化类型",
+    "w": 1344,
+    "h": 478,
+    "category": "图版",
+    "width": 156,
+    "page": 4,
+    "keywords": "CO₂ SO₂ SO₃ H₂O NH₃ CH₄ VSEPR"
+  },
+  {
+    "id": "VS002",
+    "name": "VSEPR 模型与空间结构对照",
+    "w": 1380,
+    "h": 766,
+    "category": "图版",
+    "width": 156,
+    "page": 5,
+    "keywords": "CO₂ SO₂ CO₃²⁻ CH₄ 价层电子对 VSEPR"
+  },
+  {
+    "id": "VS003",
+    "name": "水和氨的结构表示",
+    "w": 892,
+    "h": 460,
+    "category": "图版",
+    "width": 130,
+    "page": 4,
+    "keywords": "VSEPR H₂O NH₃ 孤电子对 VSEPR"
+  },
+  {
+    "id": "EC001",
+    "name": "s 轨道",
+    "w": 142,
+    "h": 142,
+    "category": "单件",
+    "width": 25,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC002",
+    "name": "纵向 p 轨道",
+    "w": 130,
+    "h": 178,
+    "category": "单件",
+    "width": 23,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC003",
+    "name": "横向 p 轨道",
+    "w": 172,
+    "h": 124,
+    "category": "单件",
+    "width": 30,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "HY-Px",
+    "name": "px 轨道与坐标轴",
+    "w": 260,
+    "h": 274,
+    "category": "单件",
+    "width": 37,
+    "page": 7
+  },
+  {
+    "id": "HY-Py",
+    "name": "py 轨道与坐标轴",
+    "w": 260,
+    "h": 274,
+    "category": "单件",
+    "width": 37,
+    "page": 7
+  },
+  {
+    "id": "HY-Pz",
+    "name": "pz 轨道与坐标轴",
+    "w": 260,
+    "h": 274,
+    "category": "单件",
+    "width": 37,
+    "page": 7
+  },
+  {
+    "id": "EC007-A",
+    "name": "H₂ · 轨道重叠",
+    "w": 248,
+    "h": 136,
+    "category": "单件",
+    "width": 43,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC007-B",
+    "name": "H₂ · 成键",
+    "w": 248,
+    "h": 136,
+    "category": "单件",
+    "width": 42,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC008-A",
+    "name": "HCl · 轨道重叠",
+    "w": 248,
+    "h": 136,
+    "category": "单件",
+    "width": 43,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC008-B",
+    "name": "HCl · 成键",
+    "w": 248,
+    "h": 136,
+    "category": "单件",
+    "width": 42,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC009-A",
+    "name": "Cl₂ · 轨道重叠",
+    "w": 288,
+    "h": 136,
+    "category": "单件",
+    "width": 43,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC009-B",
+    "name": "Cl₂ · 成键",
+    "w": 248,
+    "h": 136,
+    "category": "单件",
+    "width": 42,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC010-A",
+    "name": "π 键 · 轨道重叠",
+    "w": 248,
+    "h": 200,
+    "category": "单件",
+    "width": 43,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC010-B",
+    "name": "π 键 · 成键",
+    "w": 452,
+    "h": 172,
+    "category": "单件",
+    "width": 65,
+    "page": 6,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC010-C",
+    "name": "π 键 · 不显示平面",
+    "w": 168,
+    "h": 172,
+    "category": "单件",
+    "width": 33,
+    "page": 7,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC008",
+    "name": "HCl 的共价单键",
+    "w": 1380,
+    "h": 248,
+    "category": "单件",
+    "width": 156,
+    "page": 8,
+    "keywords": "电子云"
+  },
+  {
+    "id": "EC009",
+    "name": "Cl₂ 的共价单键",
+    "w": 1380,
+    "h": 248,
+    "category": "单件",
+    "width": 156,
+    "page": 8,
+    "keywords": "电子云"
+  },
+  {
+    "id": "HY001",
+    "name": "sp 杂化 · 180°",
+    "w": 174,
+    "h": 134,
+    "category": "单件",
+    "width": 33,
+    "page": 7
+  },
+  {
+    "id": "HY002",
+    "name": "sp² 杂化 · 120°",
+    "w": 206,
+    "h": 162,
+    "category": "单件",
+    "width": 38,
+    "page": 7
+  },
+  {
+    "id": "HY003-A",
+    "name": "sp³ 杂化 · 云团",
+    "w": 246,
+    "h": 248,
+    "category": "单件",
+    "width": 36,
+    "page": 7
+  },
+  {
+    "id": "HY003-B",
+    "name": "sp³ 杂化 · 四面体与夹角",
+    "w": 535,
+    "h": 264,
+    "category": "单件",
+    "width": 78,
+    "page": 7
+  },
+  {
+    "id": "MD001",
+    "name": "CO₂ · 空间结构",
+    "w": 150,
+    "h": 142,
+    "category": "单件",
+    "width": 27,
+    "page": 9,
+    "keywords": "分子模型"
+  },
+  {
+    "id": "MD002",
+    "name": "SO₂ · 含孤电子对",
+    "w": 150,
+    "h": 142,
+    "category": "单件",
+    "width": 27,
+    "page": 9,
+    "keywords": "分子模型"
+  },
+  {
+    "id": "MD002-B",
+    "name": "SO₂ · 空间结构",
+    "w": 150,
+    "h": 142,
+    "category": "单件",
+    "width": 27,
+    "page": 9,
+    "keywords": "分子模型"
+  },
+  {
+    "id": "MD003",
+    "name": "H₂O · 含孤电子对",
+    "w": 150,
+    "h": 142,
+    "category": "单件",
+    "width": 27,
+    "page": 9,
+    "keywords": "分子模型"
+  },
+  {
+    "id": "MD003-B",
+    "name": "H₂O · 空间结构",
+    "w": 150,
+    "h": 142,
+    "category": "单件",
+    "width": 27,
+    "page": 9,
+    "keywords": "分子模型"
+  },
+  {
+    "id": "MD004",
+    "name": "NH₃ · 含孤电子对",
+    "w": 150,
+    "h": 142,
+    "category": "单件",
+    "width": 27,
+    "page": 9,
+    "keywords": "分子模型"
+  },
+  {
+    "id": "MD004-B",
+    "name": "NH₃ · 空间结构",
+    "w": 150,
+    "h": 142,
+    "category": "单件",
+    "width": 27,
+    "page": 9,
+    "keywords": "分子模型"
+  },
+  {
+    "id": "VS-SO3",
+    "name": "SO₃ · 空间结构",
+    "w": 150,
+    "h": 142,
+    "category": "单件",
+    "width": 27,
+    "page": 9,
+    "keywords": "VSEPR"
+  },
+  {
+    "id": "VS-CH4",
+    "name": "CH₄ · 空间结构",
+    "w": 150,
+    "h": 142,
+    "category": "单件",
+    "width": 27,
+    "page": 9,
+    "keywords": "VSEPR"
+  },
+  {
+    "id": "VS-CO3",
+    "name": "CO₃²⁻ · 空间结构",
+    "w": 150,
+    "h": 142,
+    "category": "单件",
+    "width": 27,
+    "page": 9,
+    "keywords": "VSEPR"
+  },
+  {
+    "id": "MD003-C",
+    "name": "H₂O · 结构式",
+    "w": 90,
+    "h": 80,
+    "category": "单件",
+    "width": 20,
+    "page": 9,
+    "keywords": "分子模型"
+  },
+  {
+    "id": "MD004-C",
+    "name": "NH₃ · 结构式",
+    "w": 124,
+    "h": 90,
+    "category": "单件",
+    "width": 24,
+    "page": 9,
+    "keywords": "分子模型"
+  },
+  {
+    "id": "HY001-A",
+    "name": "sp 杂化 · 轨道框",
+    "w": 1230,
+    "h": 133,
+    "category": "单件",
+    "width": 150,
+    "page": 8
+  },
+  {
+    "id": "HY002-A",
+    "name": "sp² 杂化 · 轨道框",
+    "w": 1260,
+    "h": 133,
+    "category": "单件",
+    "width": 150,
+    "page": 8
+  },
+  {
+    "id": "HY003-C",
+    "name": "四面体 · 109°28′",
+    "w": 264,
+    "h": 264,
+    "category": "单件",
+    "width": 40,
+    "page": 7,
+    "keywords": "sp³ 杂化"
+  },
+  {
+    "id": "VS-LP",
+    "name": "孤电子对",
+    "w": 50,
+    "h": 74,
+    "category": "单件",
+    "width": 12,
+    "page": 6,
+    "keywords": "VSEPR"
+  }
+]
