@@ -1,0 +1,46 @@
+{
+ "source": "COD 4031219",
+ "species": [
+  "Cu",
+  "NH₃",
+  "Br",
+  "Cu"
+ ],
+ "cell_counts": [
+  2,
+  8,
+  8,
+  4
+ ],
+ "displayed": [
+  9,
+  12,
+  16,
+  8
+ ],
+ "volume": 614.35831,
+ "periodic": [
+  {
+   "pair": [
+    "Cu",
+    "NH₃"
+   ],
+   "coordination": 4,
+   "distance": [
+    1.99743,
+    1.99743
+   ]
+  },
+  {
+   "pair": [
+    "Cu",
+    "Br"
+   ],
+   "coordination": 4,
+   "distance": [
+    2.50456,
+    2.50456
+   ]
+  }
+ ]
+}

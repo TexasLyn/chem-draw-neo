@@ -1,0 +1,32 @@
+{
+ "source": "Eßmann et al. 1996, table 2",
+ "species": [
+  "Fe",
+  "NH₃",
+  "Cl"
+ ],
+ "cell_counts": [
+  4,
+  24,
+  8
+ ],
+ "displayed": [
+  14,
+  54,
+  8
+ ],
+ "volume": 1052.80305,
+ "periodic": [
+  {
+   "pair": [
+    "Fe",
+    "NH₃"
+   ],
+   "coordination": 6,
+   "distance": [
+    2.20652,
+    2.20652
+   ]
+  }
+ ]
+}

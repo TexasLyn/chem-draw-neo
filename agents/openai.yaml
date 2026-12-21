@@ -1,0 +1,4 @@
+interface:
+  display_name: "化学绘图 Neo"
+  short_description: "绘制有机路线、电子云、分子模型、原卷黑白与彩色晶胞，按编号提取可编辑矢量图"
+  default_prompt: "用 $chem-draw-neo 按原题重绘，保留未知物、反应条件和原子位置，交付可编辑图稿。"

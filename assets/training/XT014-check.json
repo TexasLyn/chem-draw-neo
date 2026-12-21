@@ -1,0 +1,17 @@
+{
+ "source": "diagram only",
+ "species": [
+  "M",
+  "Br"
+ ],
+ "cell_counts": [
+  2,
+  4
+ ],
+ "displayed": [
+  9,
+  6
+ ],
+ "volume": 0.66,
+ "periodic": []
+}

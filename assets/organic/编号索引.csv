@@ -1,0 +1,38 @@
+﻿编号,名称,图名,页码,来源,宽 mm,高 mm
+ORG001,支链烷烃,alkane,1,chem-draw / alkane,15.78,12.7
+ORG002,含氮五元杂环,ring,1,chem-draw / ring,30.71,18.52
+ORG003,环氧氯丙烷,epoxy,1,chem-draw / epoxy,20.04,8.79
+ORG004,羧酸通式,ac0,1,chem-draw / ac0,17.26,13.68
+ORG005,酰氯通式,ac1,1,chem-draw / ac1,15.53,13.68
+ORG006,酰胺通式,ac2,1,chem-draw / ac2,18.57,14.25
+ORG007,苯基,phenyl,1,chem-draw / phenyl,17.85,11.32
+ORG008,苯甲酰氯,phcl,1,chem-draw / phcl,16.52,13.68
+ORG009,苯酚,phenol,1,figures.json,11.32,19.48
+ORG010,乙醛显式结构,ethanal,1,figures.json,21.48,11.67
+ORG011,双溴乙基胺,x,1,chem-draw / x,34.66,11.67
+ORG012,芳香侧链酰胺,amide,1,化学重绘16图 16,36.18,17.71
+ORG013,对氟甲苯,tol,2,chem-draw / tol,29.2,11.32
+ORG014,对氟甲苯竖式,ar0,2,chem-draw / ar0,12.04,26.56
+ORG015,对氟苯甲酸,ar1,2,chem-draw / ar1,16.03,26.56
+ORG016,对氟苯甲酰氯,ar2,2,chem-draw / ar2,14.2,26.56
+ORG017,苄氧基苯酚,benzyl,2,chem-draw / benzyl,27.55,16.26
+ORG018,含氟芳香酰胺,Y,2,chem-draw / Y,41.55,21.41
+ORG019,羟基芳香酸,acid,2,chem-draw / acid,41.57,21.41
+ORG020,氨基酯,amino,2,chem-draw / amino,30.03,19.78
+ORG021,芳香酰胺酯,adduct,2,chem-draw / adduct,59.89,22.35
+ORG022,环氧醚中间体D,D,3,chem-draw / D,30.4,21.97
+ORG023,硝基中间体E,E,3,chem-draw / E,33.13,21.97
+ORG024,苯甲酸酯中间体F,F,3,chem-draw / F,40.93,27.12
+ORG025,氨基中间体G,G,3,chem-draw / G,40.93,27.12
+ORG026,哌嗪中间体H,h,3,chem-draw / h,40.93,40.0
+ORG027,七元环副产物,isomer,3,chem-draw / isomer,32.63,21.97
+ORG028,氟辛克生,product,3,chem-draw / product,39.1,44.58
+RX001,苯的硝化与还原,synthesis,4,figures.json,96.15,25.71
+RX002,羧酸、酰氯与酰胺,acyl,4,Z20 第20题 已知②,96.57,14.25
+RX003,芳香醛转化与成环,xyz,4,化学重绘16图 02,157.35,23.24
+RX004,已知反应 · 烯化与酯的氨解,known,4,化学重绘16图 15,149.28,43.26
+RX005,氟辛克生 · 三行顺排,route,5,chem-draw / route,156.13,107.81
+RX006,氟辛克生 · 蛇形折返,fold,5,Z20 第20题 原卷走向,139.61,114.51
+RX010,镇海卷第20题 · 沙库巴曲定稿,zh20,6,2612 镇海最后一卷 第20题 实卷范例,150,54.5
+RX008,美托拉宗 · 双支路汇合,merge,6,浙江选考 2020.7 第31题,174.15,88.4
+RX009,铜催化环加成 · 五步循环,mechanism,7,chem-draw / mechanism,98.77,85.62

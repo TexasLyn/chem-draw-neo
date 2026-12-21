@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Query or copy Neo examples without changing the installed originals."""
+from pathlib import Path
+import argparse,csv,shutil,json,unicodedata
+from xml.etree import ElementTree as ET
+base=Path(__file__).resolve().parents[1]/'assets'
+org=base/'organic'
+rows=list(csv.reader((org/'编号索引.csv').open(encoding='utf-8-sig')))[1:]
+xt=base/'cell-gallery'
+cells={c['id']:c for c in json.loads((xt/'晶胞坐标.json').read_text())}
+for ident,c in cells.items():rows.append([ident,c['name'],c['symbol'],'1','晶胞','80','72.8'])
+gallery=base/'spatial-gallery'
+spatial={e['id']:e for e in json.loads((gallery/'模型索引.json').read_text(encoding='utf-8'))}
+for ident,e in spatial.items():
+ page={'EC':1,'MD':2,'XT':3 if ident<'XT008' else 4,'NT':5}[ident[:2]]
+ svg=ET.parse(gallery/'彩色'/(ident+'.svg')).getroot()
+ size=[svg.attrib[a][:-2] for a in ('width','height')]
+ rows.append([ident,e['name'],'',str(page),e['kind'],*size])
+training=base/'training'
+plates=base/'training-gallery'
+cases={e['id']:e for e in json.loads((training/'catalog.json').read_text(encoding='utf8'))}
+for ident,e in cases.items():
+ svg=ET.parse(plates/'原卷黑白'/(ident+'.svg')).getroot()
+ size=[svg.attrib[a][:-2] for a in ('width','height')]
+ page=1 if ident<'XT012' else 2 if ident<'XT014' else 3
+ rows.append([ident,e['name'],e['formula'],str(page),'晶胞 '+e['alias'],*size])
+def normalize(v):
+ return ''.join(unicodedata.normalize('NFKC',v).casefold().split()).replace('【','[').replace('】',']')
+a=argparse.ArgumentParser(description='Chem Draw Neo · 编号查图与可编辑副本')
+a.add_argument('query',nargs='?',default='')
+a.add_argument('-o','--out',type=Path,help='新目录，提取单图或创建工作副本')
+a.add_argument('--work',choices=['organic','crystal','spatial','training','zhejiang'],help='复制一套可修改的源稿')
+args=a.parse_args()
+if args.work:
+ if not args.out or args.query:a.error('--work 配合 -o 新目录使用，不加图号')
+ src=base/args.work
+ if args.work in ('organic','zhejiang'):src=src/'源稿'
+ args.out.mkdir(parents=True,exist_ok=False)
+ shutil.copytree(src,args.out/('源稿' if args.work=='organic' else args.work))
+ print(args.out.resolve());raise SystemExit()
+key=normalize(args.query)
+found=[r for r in rows if key in (normalize(r[0]),normalize(r[2]))] if key else []
+found=found or [r for r in rows if key in normalize(' '.join(r[:5]))]
+if not found:a.error('无匹配素材')
+for id_,name,k,pg,src,w,h in found:print(f'{id_}  {k or src:<12} {name}  {w} × {h} mm  p.{pg}')
+if args.out:
+ if len(found)!=1:a.error('请以图号或唯一的模板名提取')
+ args.out.mkdir(parents=True,exist_ok=False)
+ if id_ in cases:
+  for palette in ('原卷黑白','彩色','普通灰度'):
+   for ext in ('.svg','.pdf','.png'):
+    shutil.copy2(plates/palette/(id_+ext),args.out/(id_+'-'+palette+ext))
+  for f in training.glob(id_+'*.json'):shutil.copy2(f,args.out)
+  (args.out/(id_+'-style.json')).write_text(json.dumps(cases[id_],ensure_ascii=False,indent=2),encoding='utf-8')
+  raise SystemExit()
+ if id_ in spatial:
+  if id_ in ('XT009','NT001'):
+   for f in (base/'zhejiang'/'单图').glob(id_+'-原题排版-*'):
+    shutil.copy2(f,args.out/f.name.replace('排版-灰度','排版-普通灰度'))
+   for suffix in ('.json','-print.json'):
+    shutil.copy2(base/'zhejiang'/'源稿'/(id_+suffix),args.out/(id_+'-真题'+suffix))
+  if id_=='XT008':
+   shutil.copytree(base/'xt008',args.out/'结构核对')
+  for palette in ('彩色','灰度'):
+   for ext in ('.svg','.pdf'):
+    shutil.copy2(gallery/palette/(id_+ext),args.out/(id_+'-'+palette+ext))
+  (args.out/(id_+'.json')).write_text(json.dumps(spatial[id_],ensure_ascii=False,indent=2),encoding='utf-8')
+  raise SystemExit()
+ if id_ in cells:
+  for f in xt.glob(id_+'-*.svg'):shutil.copy2(f,args.out)
+  (args.out/(id_+'.json')).write_text(json.dumps(cells[id_],ensure_ascii=False,indent=2))
+  raise SystemExit()
+ for fmt in ('SVG','PDF','PNG'):
+  shutil.copy2(org/fmt/(id_+'-'+k+'.'+fmt.lower()),args.out)

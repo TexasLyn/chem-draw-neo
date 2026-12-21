@@ -1,0 +1,32 @@
+{
+ "source": "COD 1528209",
+ "species": [
+  "Cu",
+  "NH₄⁺",
+  "Cl"
+ ],
+ "cell_counts": [
+  4,
+  8,
+  16
+ ],
+ "displayed": [
+  14,
+  18,
+  30
+ ],
+ "volume": 801.4464,
+ "periodic": [
+  {
+   "pair": [
+    "Cu",
+    "Cl"
+   ],
+   "coordination": 4,
+   "distance": [
+    2.3009,
+    2.32859
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+  "XT009": {
+    "source": "COD 1527058",
+    "species": [
+      "Cr",
+      "O",
+      "Cl"
+    ],
+    "cell_counts": [
+      2,
+      8,
+      4
+    ],
+    "displayed": [
+      10,
+      10,
+      4
+    ],
+    "volume": 339.64313,
+    "periodic": [
+      {
+        "pair": [
+          "Cr",
+          "O"
+        ],
+        "coordination": 4,
+        "distance": [
+          2.07423,
+          2.08057
+        ]
+      },
+      {
+        "pair": [
+          "Cr",
+          "Cl"
+        ],
+        "coordination": 2,
+        "distance": [
+          2.75813,
+          2.75813
+        ]
+      }
+    ]
+  },
+  "NT001": {
+    "source": "COD 1538503",
+    "species": [
+      "Zn",
+      "S",
+      "O",
+      "N"
+    ],
+    "cell_counts": [
+      1,
+      2,
+      8,
+      4
+    ],
+    "displayed": [
+      8,
+      2,
+      8,
+      4
+    ],
+    "volume": 216.65127,
+    "periodic": [
+      {
+        "pair": [
+          "Zn",
+          "O"
+        ],
+        "coordination": 4,
+        "distance": [
+          2.10193,
+          2.37849
+        ]
+      },
+      {
+        "pair": [
+          "Zn",
+          "N"
+        ],
+        "coordination": 2,
+        "distance": [
+          2.07586,
+          2.07586
+        ]
+      },
+      {
+        "pair": [
+          "S",
+          "O"
+        ],
+        "coordination": 4,
+        "distance": [
+          1.38604,
+          1.55496
+        ]
+      },
+      {
+        "pair": [
+          "N",
+          "N"
+        ],
+        "coordination": 1,
+        "distance": [
+          1.55566,
+          1.55566
+        ]
+      }
+    ]
+  }
+}

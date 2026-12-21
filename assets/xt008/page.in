@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XT008 · 配位晶胞对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#183646;font:15px/1.6 system-ui,'PingFang SC',sans-serif;--green:#006e69;--edge:#ccdeda}main{max-width:1360px;margin:auto;padding:25px 3vw}header,nav,footer,.row,.tools,.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #b6cdca;padding-bottom:13px;color:var(--green);letter-spacing:.08em;font-weight:600;font-size:13px}h1,h2,p{margin:0}h1{font:600 28px/1.5 'Times New Roman',serif;letter-spacing:.01em}.top{margin:19px 0}h2{font:600 19px/1.4 'Songti SC',serif}strong{color:var(--green)}small,footer,#counts{color:#486474;font-size:13px}button,input{font:inherit;cursor:pointer;accent-color:var(--green)}button{color:var(--green);border:1px solid var(--edge);background:white;border-radius:6px;padding:7px 14px}button:hover{border-color:var(--green)}button[aria-pressed=true],#svg{color:white;background:var(--green);border-color:var(--green)}
+article{display:grid;grid-template-columns:1fr 1.12fr;background:white;border:1px solid var(--edge);border-radius:10px;overflow:hidden}section{padding:20px;min-width:0}section+section{border-left:1px solid var(--edge)}.art{height:clamp(292px,31vw,414px);display:grid;place-items:center}.art img,.art svg{width:100%;height:100%;min-height:0;object-fit:contain;user-select:none}#art{touch-action:none;cursor:grab}#art:active{cursor:grabbing}.cap{border-top:1px solid var(--edge);padding-top:14px;font-size:14px;line-height:1.8}#control{border-top:1px solid var(--edge);padding:14px 20px;grid-column:1/-1}.tools{justify-content:flex-start;gap:16px;font-size:14px}label{display:flex;align-items:center;gap:5px}input{margin:0}input[type=range]{width:84px}output{min-width:40px;color:var(--green);font-variant-numeric:tabular-nums}footer{margin-top:17px;justify-content:flex-start}a{color:var(--green);text-underline-offset:3px}summary{cursor:pointer;color:var(--green);font-weight:500}details{margin-top:16px;font-size:14px}details p{max-width:80ch;margin-top:10px}.row button{padding:4px 10px;font-size:14px}.row{min-height:33px}
+@media(max-width:950px){article{grid-template-columns:1fr}section+section{border:0;border-top:1px solid var(--edge)}.art{height:clamp(230px,60vw,420px)}section{padding:15px}main{padding:15px}h1{font-size:24px}.tools{gap:10px}#control{padding:12px}}@media print{body{background:white}nav,.tools,#reset,#control,details{display:none}}
+h1 sub{font-size:65%;line-height:0}.art{overflow:hidden}.art img{transform:scale(1.19)}
+</style>
+<main><header><span>CHEM–DRAW NEO　 /　 XT008</span><span>配位晶胞　·　结构核对</span></header>
+<div class="top"><h1>[Cu(NH<sub>3</sub>)<sub>4</sub>][PtCl<sub>4</sub>]</h1><nav><button id="cell" aria-pressed="true">题图范围</button><button id="full" aria-pressed="false">补全胞外配体</button></nav></div>
+<article>
+<section><div class="row"><h2>原始题图</h2><small>固定视角</small></div><div class="art"><img alt="用户提供的黑白配位晶胞题图" src="data:image/png;base64,<!--IMAGE-->"></div>
+<p class="cap">先看左上角的 Pt。图中只保留伸入晶胞的一根短杆。切换右图的显示范围，可以看到同一个 Pt 周围的四个 Cl。</p></section>
+<section><div class="row"><h2>晶体坐标重建</h2><small id="counts"></small><button id="reset">复位</button></div><div class="art" id="art"></div>
+<p class="cap" id="note"></p></section>
+<div id="control" class="row"><div class="tools">
+<label>方位<input id="az" type="range" min="-180" max="180"><output></output></label>
+<label>仰角<input id="el" type="range" min="-90" max="90"><output></output></label>
+<label>球径<input id="scale" type="range" min="55" max="118"><output></output></label>
+<label><input id="frame" type="checkbox" checked>边界</label>
+<label><input id="legend" type="checkbox" checked>图例</label>
+<label><input id="gray" type="checkbox">灰度</label></div>
+<div class="tools"><button id="svg">保存 SVG</button><button id="png">保存 PNG</button></div></div></article>
+<details><summary>坐标来源与读图方法</summary>
+<p>正方晶系，空间群 P4/mnc，a = b = 9.036 Å，c = 6.441 Å。将非对称单元按 16 个对称操作展开。NH₃ 以 N 的坐标表示，H 不单独画球。图中球径为示意，短杆只标出 Cu 与 N、Pt 与 Cl 的四配位关系。</p>
+<p>原图中的 8 个顶点和 1 个体心放置 Pt，4 个棱心和 2 个面心放置 Cu。按边界均摊，晶胞内有 2 个 Cu、2 个 Pt、8 个 NH₃ 和 8 个 Cl。补全视图只延伸画面中已有的中心，胞外配体不计入晶胞。</p>
+<p>以原图手工读取的 15 个金属中心拟合正投影视角及整体比例。未参与拟合的 NH₃ 和 Cl 球心按同类最近的一对一匹配，均方根偏差约 2.5 和 2.2 像素。此数值反映与截图的吻合程度。视角、球径和配色均可再调整。</p>
+</details>
+<footer>Morosin、Fallon 与 Valentine，Acta Cryst. B31（1975），2220–2223　<a href="https://doi.org/10.1107/S0567740875007285">原论文</a> <a href="https://www.crystallography.net/cod/2106713.html">COD 2106713</a></footer></main>
+<script>
+/*JS*/
+const $=s=>document.getElementById(s),art=$('art'),init={az:0,el:0,scale:100,gray:false,legend:true,frame:true};
+let opts={...init},mode=0,drag,raw;
+function refresh(){
+ raw=draw(models[mode],opts);art.innerHTML=raw;
+ for(const k of Object.keys(init)){const el=$(k);if(el.type==='range'){el.value=opts[k];el.nextElementSibling.textContent=opts[k]+(k==='scale'?'%':'°')}else el.checked=opts[k]}
+ $('cell').setAttribute('aria-pressed',!mode);$('full').setAttribute('aria-pressed',!!mode);
+ $('counts').textContent=models[mode].sites.length+' 个球 · '+models[mode].edges.length+' 根短杆';
+ $('note').textContent=mode?'补上相邻晶胞的配体后，图中每个 Cu 和 Pt 都有四根短杆。拖动模型，观察边界两侧的配体。':'拖动右图可旋转。橙色 Cu 连接蓝色 NH₃，蓝灰色 Pt 连接浅色 Cl。单图导出时保留当前视角和图例。';
+ if(opts.gray&&!mode)$('note').textContent='灰度用于核对黑白印刷效果。请按右侧图例区分粒子。拖动右图可旋转。'
+}
+for(const k of Object.keys(init))$(k).oninput=e=>{opts[k]=e.target.type==='range'?+e.target.value:e.target.checked;refresh()};
+$('cell').onclick=()=>{mode=0;refresh()};$('full').onclick=()=>{mode=1;refresh()};$('reset').onclick=()=>{opts={...init};refresh()};
+art.onpointerdown=e=>{art.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,opts.az,opts.el]};
+art.onpointermove=e=>{if(!drag)return;opts.az=Math.round((drag[2]+(e.clientX-drag[0])*.42+540)%360-180);opts.el=Math.min(90,Math.max(-90,Math.round(drag[3]+(e.clientY-drag[1])*.42)));refresh()};
+art.onlostpointercapture=art.onpointercancel=()=>drag=null;
+function save(data,ext){const a=document.createElement('a');a.download='XT008-'+(mode?'补全配体':'题图范围')+ext;a.href=URL.createObjectURL(data);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('svg').onclick=()=>save(new Blob([raw],{type:'image/svg+xml;charset=utf-8'}),'.svg');
+$('png').onclick=()=>{const i=new Image(),cv=document.createElement('canvas'),v=art.firstChild.viewBox.baseVal;cv.width=3000;cv.height=Math.round(3000*v.height/v.width);i.onload=()=>{const c=cv.getContext('2d');c.fillStyle='white';c.fillRect(0,0,cv.width,cv.height);c.drawImage(i,0,0,cv.width,cv.height);cv.toBlob(b=>save(b,'.png'))};i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(raw)};
+refresh()
+</script></html>

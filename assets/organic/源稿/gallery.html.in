@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有机化学查图 · 钱塘化韵</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16343d;background:#fff;font-family:"PingFang SC",system-ui,sans-serif;--teal:#006c64;--line:#d5e1df}main{max-width:1220px;padding:0 4vw 80px;margin:auto}header,nav,.bar,footer,.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.top{color:var(--teal);margin:35px 0 21px;font:600 13px/2 system-ui;letter-spacing:.1em;border-bottom:1px solid var(--line);padding-bottom:9px}
+h1{margin:0;font:600 clamp(23px,3vw,35px)/1.6 "Songti SC",serif;letter-spacing:.04em}
+input{border:1px solid #adc3c2;font:inherit;font-size:15px;border-radius:6px;padding:10px 14px;min-width:min(330px,90vw);background:#f9fbfb;color:inherit}
+button,a{border:none;background:transparent;cursor:pointer;font:inherit;color:inherit;text-decoration:none;padding:0}
+nav{justify-content:start;margin:23px 0 0;gap:23px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:1}
+nav button{border-bottom:3px solid transparent;padding:12px 0}nav button.on{color:var(--teal);border-color:currentColor;font-weight:600}
+small,#count,footer{color:#5b717a;font-size:13px}#count{margin-left:auto}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+.tile{border-bottom:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:end;padding:34px 6px 26px;gap:22px}
+.tile:hover{background:#f5f9f8}.tile:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tile img{width:min(92%,var(--w));height:185px;object-fit:contain}
+.wide{grid-column:1/-1;padding:48px 0 34px}.wide img{height:auto;max-height:72vh;width:min(96%,var(--w))}
+.caption{display:flex;align-items:baseline;gap:10px;justify-content:center;flex-wrap:wrap;font-size:15px}
+b{color:var(--teal);font:bold 14px ui-monospace,monospace}
+footer{margin-top:22px}dialog{border:none;color:inherit;width:min(1140px,96vw);padding:22px 24px;border-radius:8px;max-height:96dvh}
+dialog::backdrop{background:#0b252bdd}dialog[open]{display:flex;flex-direction:column}
+.viewer{overflow:auto;text-align:center;margin:20px 0;padding:4px 0;min-height:160px}.viewer img{width:min(97%,var(--n));max-height:68vh;object-fit:contain}.viewer.big img{width:170%;max-height:none}
+#save{border-radius:5px;color:white;background:var(--teal);padding:8px 16px}.bar button{padding:6px;color:var(--teal)}#close{font-size:24px}
+#none{padding:65px 0;text-align:center}#reset{color:var(--teal);text-decoration:underline}
+@media(max-width:860px){section{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.top{margin-top:20px;font-size:11px}input{width:100%}section{grid-template-columns:1fr}.tile{padding:26px 0 20px}.tile img{height:148px}.wide img{height:auto}nav{gap:14px;font-size:14px;flex-wrap:nowrap}#count{font-size:12px}.bar{gap:6px;font-size:13px}.bar .caption{width:85%;justify-content:start}dialog{padding:15px 12px}.caption{font-size:14px}.viewer{min-height:0}}
+</style></head><body><main>
+<div class="top"><span>CHEM–DRAW NEO &nbsp; / &nbsp; ORGANIC &nbsp; 01</span><span>钱塘化韵 · 有机图版</span></div>
+<header><h1>有机结构与合成路线</h1><input id="query" type="search" placeholder="查编号、名称或模板名，如镇海" aria-label="搜索素材"></header>
+<nav><button class="on">全部</button><button>结构式</button><button>合成路线</button><button>机理</button><span id="count" aria-live="polite"></span></nav>
+<section></section><div id="none" hidden>没有匹配的图稿。 <button id="reset">查看全部</button></div>
+<footer><span>单击图稿可放大并保存 SVG</span><span>ORG 001–028　/　RX 001–006、008–010</span></footer>
+</main>
+<dialog aria-labelledby="title"><div class="bar"><div id="title" class="caption"></div><button id="close" aria-label="关闭">×</button></div>
+<div class="viewer"><img id="view" alt=""></div>
+<div class="bar"><button id="prev">← 上一张</button><button id="zoom">放大</button><button id="next">下一张 →</button><a id="save" download>保存 SVG</a></div>
+<footer id="meta"></footer></dialog>
+<script>
+const db=__DATA__;
+const $=q=>document.querySelector(q), search=$('#query'),box=$('dialog'),view=$('#view'),grid=$('section'),tabs=[...document.querySelectorAll('nav button')];
+let mode=0,shown=[],pos=0;
+function cap(r){return '<b>'+r.id+'</b><span>'+r.title+'</span><small>'+r.key+'</small>'}
+function show(i){
+ pos=(i+shown.length)%shown.length;let r=shown[pos];
+ $('#title').innerHTML=cap(r);view.src=r.svg;view.alt=r.title;view.style.setProperty('--n',Math.max(380,r.w*12)+'px');
+ $('#meta').textContent='图册第 '+r.page+' 页　·　'+r.source+'　·　'+r.w+' × '+r.h+' mm';
+ $('#save').download=r.id+'-'+r.key+'.svg';$('#save').href=r.svg;
+ $('.viewer').classList.remove('big');$('#zoom').textContent='放大';
+ $('#prev').disabled=$('#next').disabled=shown.length===1;if(!box.open)box.showModal()
+}
+function render(){
+ const q=search.value.toLowerCase().replace(/[\s-]/g,'');
+ tabs.forEach((t,i)=>{t.classList.toggle('on',mode===i);t.setAttribute('aria-pressed',mode===i)});
+ let list=db.filter(r=>!mode||mode===(r.id.startsWith('ORG')?1:r.key==='mechanism'?3:2));
+ const exact=list.filter(r=>r.key.toLowerCase()===q||r.id.toLowerCase()===q);
+ shown=exact.length?exact:list.filter(r=>(r.id+r.title+r.key+r.source).toLowerCase().replace(/[\s-]/g,'').includes(q));
+ $('#count').textContent=shown.length+' 张';$('#none').hidden=!!shown.length;grid.replaceChildren();
+ shown.forEach((r,i)=>{const el=document.createElement('button');el.className='tile'+(r.page>=4?' wide':'');
+ el.style.setProperty('--w',r.w*(r.page>=4?6.4:7.8)+'px');
+ el.innerHTML='<img alt="" src="'+r.svg+'"><div class="caption">'+cap(r)+'</div>';el.onclick=()=>show(i);grid.append(el)})
+}
+tabs.forEach((t,i)=>t.onclick=()=>{mode=i;render();window.scrollTo(0,0)});search.oninput=render;
+$('#reset').onclick=()=>{mode=0;search.value='';render()};$('#close').onclick=()=>box.close();
+$('#prev').onclick=()=>show(pos-1);$('#next').onclick=()=>show(pos+1);
+$('#zoom').onclick=()=>{$('#zoom').textContent=$('.viewer').classList.toggle('big')?'适应窗口':'放大'};
+document.addEventListener('keydown',e=>{if(box.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(pos+(e.key==='ArrowLeft'?-1:1))});render()
+</script></body></html>

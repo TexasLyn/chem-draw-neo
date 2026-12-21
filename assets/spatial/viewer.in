@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晶胞与电子云 · Chem Draw Neo</title>
+<style>
+*{box-sizing:border-box}body{--teal:#006d67;--ink:#163643;--muted:#507079;--line:#cededc;color:var(--ink);background:#f3f7f6;font:15px/1.6 system-ui,"PingFang SC",sans-serif;margin:0}main{max-width:1320px;margin:auto;padding:24px 3vw}
+header,nav,.tools,.heading,.bot,.line,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{letter-spacing:.12em;font-size:13px;color:var(--teal);font-weight:600;border-bottom:1px solid #bed0cd;padding-bottom:14px}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}nav{justify-content:flex-start;margin:18px 0;gap:6px}
+nav button{padding:7px 17px;border-radius:5px}nav button[aria-pressed=true],.save{background:var(--teal);color:white}
+input[type=search]{margin-left:auto;padding:8px 12px;width:245px;border-radius:5px;border:1px solid #c2d3d3;background:#fff}
+article{display:grid;grid-template-columns:220px minmax(0,1fr) 252px;background:white;border-radius:9px;border:1px solid var(--line);overflow:hidden}
+aside{padding:20px 18px;border-left:1px solid var(--line)}#list{overflow:auto;max-height:calc(100vh - 210px);min-height:540px;border-right:1px solid var(--line)}
+#list button{position:relative;text-align:left;display:flex;align-items:center;padding:12px 8px;gap:8px;width:100%;border-bottom:1px solid #e3ebeb;font-size:13px}
+#list b,small,footer{color:var(--muted);font-size:13px}b,.number{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.02em;color:var(--teal)}
+#list button:hover{background:#f2f8f7}#list button[aria-pressed=true]{background:#e7f4f0;box-shadow:inset 3px 0 var(--teal)}#list img{width:60px;height:54px;object-fit:contain}
+h1{font:600 clamp(20px,2vw,27px)/1.4 "Songti SC",serif;margin:0}section{display:flex;flex-direction:column;padding:21px;min-width:0}
+#art{display:grid;place-items:center;flex:1;min-height:330px;touch-action:pan-y}#art.rot{touch-action:none;cursor:grab}#art.rot:active{cursor:grabbing}
+#art svg{display:block;width:100%;height:clamp(330px,54vh,590px);user-select:none}
+#desc{font-size:13.5px;color:var(--muted);border-top:1px solid #e5eeee;padding-top:15px;min-height:56px}
+hr{border:none;border-top:1px solid var(--line);margin:16px 0}#reset{color:var(--teal);font-size:13px}label{display:flex;align-items:center;gap:9px;cursor:pointer;margin:9px 0}input{margin:0;accent-color:var(--teal)}input[type=range]{display:block;width:100%;margin:7px 0 14px}output{color:var(--teal);font-variant-numeric:tabular-nums}
+.tools button{flex:1;padding:8px;border-radius:5px}#png{color:var(--teal);background:#ebf5f3}footer{padding-top:14px}#counter{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}#none{padding:28px;background:white;border-radius:8px}
+@media(max-width:1030px){article{grid-template-columns:165px minmax(0,1fr) 212px}#list img{width:44px}aside,section{padding:14px}nav button{padding:6px 11px}}
+@media(max-width:810px){main{padding:14px 3.5vw}article{display:block}#list{display:flex;min-height:0;overflow:auto;max-height:105px;border-right:none}#list button{flex:none;width:162px}#list img{width:53px}#art,#art svg{min-height:205px;height:38vh}section{padding:14px}aside{border:none;border-top:1px solid var(--line)}nav{gap:3px;margin:12px 0}nav button{font-size:13px;padding:5px 7px}input[type=search]{width:100%;margin-top:7px}header{font-size:11px}#opts{display:flex;flex-wrap:wrap;column-gap:18px}label{margin:6px 0}#desc{min-height:0}}
+</style>
+<main><header><span>CHEM–DRAW NEO　 /　 02</span><div><button id="sample">下载坐标示例</button>　 /　<button id="import">导入晶胞 JSON</button><input type="file" accept=".json" id="local" hidden></div></header>
+<nav><input id="q" type="search" placeholder="查编号或名称，如 XT007" aria-label="查图"></nav>
+<article><div id="list"></div><section>
+<div class="heading"><h1></h1><span class="number"></span></div>
+<div id="art"></div><div id="desc"></div></section>
+<aside><div class="line"><strong id="mode"></strong><button id="reset">复位</button></div>
+<hr><div id="ranges"></div><div id="opts"></div><hr>
+<div class="tools"><button class="save" id="svg">保存 SVG</button><button id="png">保存 PNG</button></div>
+<p><small>按当前设置导出单图，PNG 为白底高清图。</small></p>
+</aside></article>
+<div id="none" hidden>没有匹配图稿。<button id="clear">查看全部</button></div>
+<footer><span id="counter"></span><span>钱塘化韵　/　第二轮参考版</span></footer>
+</main>
+<script>
+/*FIGURES*/
+const $=s=>document.querySelector(s),art=$('#art'),q=$('#q');
+let item,o,raw,drag=null,filter='全部',gray=false,view=[];
+const cats=['全部','晶胞','电子云','分子模型','网络与界面'];
+for(const t of cats){const b=document.createElement('button');b.textContent=t;b.onclick=()=>{filter=t;q.value='';list()};$('nav').insertBefore(b,q)}
+function list(){
+ const key=q.value.trim().toLowerCase().replace(/\s/g,'');
+ view=entries.filter(e=>(!key?filter==='全部'||e.kind===filter:true)&&[e.id,e.name,e.kind].some(s=>s.toLowerCase().replace(/\s/g,'').includes(key)));
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',!key&&b.textContent===filter));
+ $('#counter').textContent=view.length+' / '+entries.length+' 张';$('#none').hidden=!!view.length;$('article').hidden=!view.length;
+ $('#list').replaceChildren();
+ for(const e of view){
+  const b=document.createElement('button');b.dataset.id=e.id;
+  b.innerHTML='<img alt="" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(render(e,{gray}))+'"><div><b>'+e.id+'</b><br>'+e.name+'</div>';
+  b.onclick=()=>select(e);$('#list').append(b)
+ }
+ if(view.length)select(view[0])
+}
+function refresh(){
+ raw=render(item,o);art.innerHTML=raw;
+ document.querySelectorAll('#ranges input').forEach(r=>{r.value=o[r.id];$('#'+r.id+'Val').value=r.value+r.dataset.u})
+}
+function range(id,title,lo,hi,unit='°'){
+ const b=document.createElement('div');
+ b.innerHTML='<div class="line"><span>'+title+'</span><output id="'+id+'Val"></output></div><input type="range" min="'+lo+'" max="'+hi+'" id="'+id+'" aria-label="'+title+'" data-u="'+unit+'">';
+ $('#ranges').append(b);$('#'+id).oninput=e=>{o[id]=Number(e.target.value);refresh()}
+}
+function flag(id,title){
+ const l=document.createElement('label');l.innerHTML='<input type="checkbox" id="'+id+'">'+title;$('#opts').append(l);const t=$('#'+id);
+ t.checked=o[id]!==false;t.onchange=()=>{o[id]=t.checked;if(id==='gray'){gray=t.checked;document.querySelectorAll('#list img').forEach((v,i)=>v.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(render(view[i],{gray})))}refresh()}
+}
+function select(e){
+ item=e;o={...e.defaults,gray};$('#opts').replaceChildren();$('#ranges').replaceChildren();
+ document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===e.id));
+ $('h1').textContent=e.name;$('.number').textContent=e.id;
+ $('#mode').textContent=e.spec?'拖动旋转':e.shape?'电子云轮廓':e.fixed?'固定投影':'分子图示';
+ $('#desc').textContent=e.desc;
+ art.classList.toggle('rot',!!e.spec);
+ if(e.spec){range('az','方位角',-180,180);range('el','仰角',-90,90)}
+ if(o.scale)range('scale','球径',65,120,'%');
+ if(e.shape){
+  if(['d','p','dz'].includes(e.shape))range('angle','方向',-180,180);
+  if(e.shape!=='ss')range('fat',e.shape==='s'?'半径':'瓣宽',70,125,'%');
+  if(['sp','ss','pp','pi'].includes(e.shape))range('overlap','重叠示意',0,100,'%');
+  if(['sp','pp'].includes(e.shape))range('tail','外瓣大小',14,50,'%');
+  flag('nuclei','标出原子核');
+  if(['s','p','d','dz'].includes(e.shape))flag('axes','参考轴')
+ }
+ if('frame'in o||e.spec)flag('frame','晶胞边界');
+ if(e.spec)flag('hidden','后棱虚线');
+ if(e.id==='CUSTOM'||['XT006','XT007','XT008','XT009','NT001','NT002'].includes(e.id))flag('links','显示连线');
+ if(e.id==='XT007')flag('inset','晶轴与俯视图');
+ if(e.id==='XT008')flag('split','配位杆分色');
+ if(e.kind==='晶胞'||e.id==='NT001')flag('legend',e.id==='NT001'?'局部编号':'图例');
+ flag('gray','灰度印刷');refresh()
+}
+q.oninput=list;$('#reset').onclick=()=>select(item);$('#clear').onclick=()=>{filter='全部';q.value='';list()};
+art.onpointerdown=e=>{if(!item.spec)return;art.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,az:o.az,el:o.el}};
+art.onpointermove=e=>{if(!drag)return;o.az=Math.round((drag.az+(e.clientX-drag.x)*.42+540)%360-180);o.el=Math.max(-90,Math.min(90,Math.round(drag.el+(e.clientY-drag.y)*.38)));refresh()};
+art.onlostpointercapture=art.onpointercancel=()=>drag=null;
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('#svg').onclick=()=>save(new Blob([raw],{type:'image/svg+xml;charset=utf-8'}),item.id+'.svg');
+$('#png').onclick=()=>{const i=new Image(),cv=document.createElement('canvas'),v=art.firstChild.viewBox.baseVal,k=3000/Math.max(v.width,v.height),name=item.id+'.png';
+ cv.width=Math.round(v.width*k);cv.height=Math.round(v.height*k);
+ i.onload=()=>{const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(i,0,0,cv.width,cv.height);cv.toBlob(b=>save(b,name))};i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(raw)};
+$('#sample').onclick=()=>save(new Blob([JSON.stringify(entries.find(e=>e.id==='XT006').spec,null,2)],{type:'application/json'}),'XT006.json');
+$('#import').onclick=()=>$('#local').click();
+$('#local').onchange=async ev=>{
+ const f=ev.target.files[0];if(!f)return;
+ try{
+  if(f.size>524288)throw new Error('文件超过 512 KB');
+  const data=JSON.parse(await f.text()),next=custom(data.spec??data);
+  if(entries.at(-1).id==='CUSTOM')entries.pop();entries.push(next);
+  filter='晶胞';q.value='CUSTOM';list()
+ }catch(e){alert('无法导入。'+e.message)}finally{ev.target.value=''}
+};
+list();select(entries.find(e=>e.id==='XT007'));$('#list button[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0)
+</script></html>

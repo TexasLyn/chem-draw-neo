@@ -1,0 +1,46 @@
+{
+  "source": "COD 2106713 · https://www.crystallography.net/cod/2106713.cif · Morosin, Fallon & Valentine, Acta Cryst. B31 (1975), 2220–2223, https://doi.org/10.1107/S0567740875007285",
+  "species": [
+    "Cu",
+    "NH₃",
+    "Cl",
+    "Pt"
+  ],
+  "cell_counts": [
+    2,
+    8,
+    8,
+    2
+  ],
+  "displayed": [
+    6,
+    12,
+    12,
+    9
+  ],
+  "volume": 525.90312,
+  "periodic": [
+    {
+      "pair": [
+        "Cu",
+        "NH₃"
+      ],
+      "coordination": 4,
+      "distance": [
+        1.99714,
+        1.99714
+      ]
+    },
+    {
+      "pair": [
+        "Pt",
+        "Cl"
+      ],
+      "coordination": 4,
+      "distance": [
+        2.29712,
+        2.29712
+      ]
+    }
+  ]
+}

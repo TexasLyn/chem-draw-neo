@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晶胞查图 · Chem Draw Neo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#192f3c;font:15px/1.6 system-ui,"PingFang SC",sans-serif;--line:#d3deda;--brand:#006e65}main{max-width:1160px;margin:auto;padding:24px 4vw}
+header,.row,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #aac1bb;letter-spacing:.09em;color:var(--brand);font-weight:600;font-size:13px;padding-bottom:14px}
+button{cursor:pointer;background:transparent;color:inherit;font:inherit;border:0;padding:0}nav{justify-content:start;margin:20px 0;gap:10px}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:7px;background:white;white-space:nowrap}
+nav button[aria-pressed=true]{color:white;background:#076b63;border-color:#076b63}b{font:600 13px ui-monospace,monospace;letter-spacing:.05em}
+article{background:white;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:1fr 310px;padding:24px 0;gap:10px}
+#art{touch-action:none;cursor:grab;display:grid;place-items:center;user-select:none}#art:active{cursor:grabbing}#art svg{width:100%;height:clamp(380px,61vh,640px)}
+aside{padding:10px 26px;border-left:1px solid var(--line)}h1{font:600 27px/1.5 "Songti SC",serif;margin:4px 0 12px}#symbol{font:22px "Times New Roman",serif;color:#365869}
+small,footer,#reset{font-size:13px;color:#50716e}h1+div{color:#527275}hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+input{accent-color:var(--brand);margin:0;cursor:pointer}input[type=range]{display:block;width:100%;margin:9px 0 15px}output{color:#42716d;font-variant-numeric:tabular-nums}label{cursor:pointer;display:flex;gap:9px;align-items:center;margin:7px 0}
+.action{background:#006b62;color:white;padding:9px;border-radius:6px;flex:1}#png{background:#edf4f3;color:#07635d}footer{margin-top:14px}
+@media(max-width:800px){main{padding:14px}article{display:block;padding:10px 0}#art svg{height:42vh;min-height:275px}aside{border:none;border-top:1px solid var(--line);margin:15px 0 0;padding:14px 20px}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}nav button{padding:8px;font-size:14px}header{font-size:11px}h1{font-size:22px;margin:0}hr{margin:12px 0}}
+</style>
+<main><header><span>CHEM–DRAW NEO　/　晶胞</span><span>钱塘化韵 · 彩色试样</span></header>
+<nav></nav><article><div id="art" aria-label="拖动旋转晶胞"></div>
+<aside><div class="row"><h1></h1><span id="symbol"></span></div><div class="row"><small>拖动晶胞可旋转</small><button id="reset">恢复默认</button></div>
+<hr><div class="row"><span>方位角</span><output id="av"></output></div><input aria-label="方位角" id="a" type="range" min="-180" max="180">
+<div class="row"><span>仰角</span><output id="ev"></output></div><input aria-label="仰角" id="e" type="range" min="-90" max="90">
+<div class="row"><span>球径</span><output id="sizev"></output></div><input aria-label="球径" id="size" type="range" min="50" max="145" step="5">
+<hr><div class="row"><label><input type="checkbox" id="frame">晶胞边界</label><label><input type="checkbox" id="links">近邻连线</label></div><div class="row"><label><input type="checkbox" id="legend">粒子图例</label><label><input type="checkbox" id="gray">灰度印刷</label></div>
+<hr><div class="row"><button class="action" id="svg">保存 SVG</button><button class="action" id="png">保存 PNG</button></div></aside></article>
+<footer><span>正投影 · 球径仅作示意　/　虚线表示背面棱</span><span id="info"></span></footer></main>
+<script>
+/*MODEL*/
+const $=s=>document.querySelector(s),art=$('#art');
+let c,raw,drag;
+const flags=['frame','links','legend','gray'];
+function refresh(){
+ const o={};for(const k of flags)o[k]=$('#'+k).checked;
+ for(const k of ['a','e','size']){o[k]=Number($('#'+k).value);$('#'+k+'v').value=o[k]+(k==='size'?'%':'°')}
+ o.size/=100;raw=paint(c,o);art.innerHTML=raw
+}
+function choose(cell){
+ c=cell;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',cells[i]===c));
+ $('h1').textContent=c.name;$('#symbol').textContent=c.symbol;$('#a').value=c.a;$('#e').value=c.e;$('#size').value=100;
+ $('#info').textContent=c.ionic?'近邻连线表示相邻离子的位置关系':'近邻连线表示晶胞范围内的共价键';
+ flags.forEach(k=>$('#'+k).checked=k!=='gray');refresh()
+}
+for(const cell of cells){
+ check(cell);const b=document.createElement('button');b.innerHTML='<b>'+cell.id+'</b>'+cell.name;b.onclick=()=>choose(cell);$('nav').append(b)
+}
+document.querySelectorAll('input').forEach(n=>n.oninput=refresh);$('#reset').onclick=()=>choose(c);
+art.onpointerdown=e=>{art.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:+$('#a').value,e:+$('#e').value}};
+art.onpointermove=e=>{if(!drag)return;$('#a').value=((drag.a+(e.clientX-drag.x)*.45+540)%360)-180;$('#e').value=drag.e+(e.clientY-drag.y)*.36;refresh()};
+art.onlostpointercapture=art.onpointercancel=()=>drag=null;
+function save(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=c.id+'-'+c.name+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('#svg').onclick=()=>save(new Blob([raw],{type:'image/svg+xml;charset=utf-8'}),'svg');
+$('#png').onclick=()=>{const i=new Image(),cv=document.createElement('canvas');cv.width=3000;cv.height=$('#legend').checked?2730:2460;
+ i.onload=()=>{const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(i,0,0,cv.width,cv.height);cv.toBlob(b=>save(b,'png'))};i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(raw)};
+choose(cells[0])
+</script></html>

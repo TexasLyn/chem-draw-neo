@@ -1,0 +1,43 @@
+{
+ "source": "Schematic fit to supplied projection, lattice from DOI 10.1002/zaac.19845191224",
+ "species": [
+  "Ca",
+  "H₂O",
+  "I"
+ ],
+ "cell_counts": [
+  2,
+  8,
+  4
+ ],
+ "displayed": [
+  10,
+  10,
+  4
+ ],
+ "volume": 483.47041,
+ "periodic": [
+  {
+   "pair": [
+    "Ca",
+    "H₂O"
+   ],
+   "coordination": 4,
+   "distance": [
+    2.29715,
+    2.31312
+   ]
+  },
+  {
+   "pair": [
+    "Ca",
+    "I"
+   ],
+   "coordination": 2,
+   "distance": [
+    3.13497,
+    3.13497
+   ]
+  }
+ ]
+}

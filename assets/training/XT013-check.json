@@ -1,0 +1,32 @@
+{
+ "source": "COD 9011083, R primitive",
+ "species": [
+  "Al",
+  "H₂O",
+  "Cl"
+ ],
+ "cell_counts": [
+  2,
+  12,
+  6
+ ],
+ "displayed": [
+  9,
+  12,
+  6
+ ],
+ "volume": 480.31154,
+ "periodic": [
+  {
+   "pair": [
+    "Al",
+    "H₂O"
+   ],
+   "coordination": 6,
+   "distance": [
+    1.8832,
+    1.8832
+   ]
+  }
+ ]
+}
