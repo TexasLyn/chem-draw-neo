@@ -14,6 +14,8 @@ parser = argparse.ArgumentParser(description='Chem Draw Neo · 编号查图与�
 parser.add_argument('query', nargs='?', default='')
 parser.add_argument('-o', '--out', type=Path, help='新目录，提取单图或创建工作副本')
 mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--lab', action='store_true', help='按题位、A–E 分类或主题查实验装置归档')
+mode.add_argument('--textbook', action='store_true', help='按教材编号或实验名查五册图源')
 mode.add_argument('--modules', action='store_true', help='列出各套源稿和样式')
 mode.add_argument('--work', choices=REGISTRY, help='复制一套可修改的源稿')
 mode.add_argument(
@@ -24,12 +26,22 @@ args = parser.parse_args()
 module = args.work or args.build
 if args.style and not module:
     parser.error('--style 只能与 --work 或 --build 配合使用，编号提取保留定稿')
+if args.lab or args.textbook:
+    if args.out:
+        parser.error('装置归档只提供检索和文件路径，不能直接输出试卷成图')
+    from lab import show
+    try:
+        show(args.query, args.textbook)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    sys.exit()
 if args.modules:
     if args.query or args.out:
         parser.error('--modules 单独使用')
     for name, spec in REGISTRY.items():
         styles = spec['styles'] + list(spec.get('profiles', {}).values())
         print(f"{name:10} {spec['name']}  {' / '.join(styles)}")
+    print("lab        实验装置归档与教材图源检索  --lab / --textbook（只读）")
     sys.exit()
 if args.out and args.out.exists():
     parser.error('输出目录已存在，请指定新目录')

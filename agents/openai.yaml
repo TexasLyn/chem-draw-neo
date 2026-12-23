@@ -1,4 +1,4 @@
 interface:
   display_name: "化学绘图 Neo"
-  short_description: "绘制有机路线、电子云、杂化轨道、VSEPR 与晶胞，按编号提取可编辑矢量图"
-  default_prompt: "用 $chem-draw-neo 按原题重绘，保留未知物、反应条件和原子位置，交付可编辑图稿。"
+  short_description: "查实验装置与教材简图，绘制有机路线、电子云、VSEPR 与晶胞"
+  default_prompt: "用 $chem-draw-neo 按原题处理化学图。实验装置先查教材简图，实拍仅作参考。保留题设、未知物和判断依据，只在要求绘图时出图。"
