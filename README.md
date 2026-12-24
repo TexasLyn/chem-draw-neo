@@ -8,7 +8,7 @@
 
 查图不用注册账号、安装软件或配置字体。可用电脑上的 Chrome 或 Edge 打开，断网也可查图。外部文献链接需要联网。
 
-**[只下载 22 张绘图样例（单个网页，免解压）](https://github.com/TexasLyn/chem-draw-neo/releases/latest/download/chem-draw-neo.html)** · [直接保存整张参考图（PNG）](https://github.com/TexasLyn/chem-draw-neo/releases/latest/download/chem-draw-neo.png)
+**[只下载绘图样例（单个网页，免解压）](https://github.com/TexasLyn/chem-draw-neo/releases/latest/download/chem-draw-neo.html)** · [直接保存整张参考图（PNG）](https://github.com/TexasLyn/chem-draw-neo/releases/latest/download/chem-draw-neo.png)
 
 ## 能找到哪些图
 

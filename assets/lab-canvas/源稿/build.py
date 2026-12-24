@@ -228,14 +228,20 @@ def group(index, title, rows, portable):
     y = 480
     for row in rows:
         ratios = [asset(n)[0]/asset(n)[1] for n in row]
-        height = (width - 2*margin - (len(row)-1)*gap) / sum(ratios)
+        # Give dense process labels more space than simple line drawings.
+        weights = [extra.get("width_weights", {}).get(str(n), 1) for n in row]
+        assert all(w > 0 for w in weights)
+        unit = (width - 2*margin - (len(row)-1)*gap) / sum(r*w for r,w in zip(ratios, weights))
+        height = unit * max(weights)
         x = margin
-        for n, ratio in zip(row,ratios):
-            scale = height / asset(n)[1]
-            nodes.append(f'<g id="sample-{n:02}" transform="translate({x:.4f} {y:.4f}) scale({scale:.10f})">')
+        for n, ratio, weight in zip(row, ratios, weights):
+            h = unit * weight
+            top = y + (height - h) / 2
+            scale = h / asset(n)[1]
+            nodes.append(f'<g id="sample-{n:02}" transform="translate({x:.4f} {top:.4f}) scale({scale:.10f})">')
             nodes.append(figure(n, portable))
             nodes.append('</g>')
-            x += ratio * height + gap
+            x += ratio * h + gap
         assert abs(x-gap-(width-margin)) < .001
         y += height + gap
     return name, round(y/10)*10, '\n'.join(nodes + ['</g>'])

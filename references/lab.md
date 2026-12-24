@@ -46,9 +46,22 @@ S="$HOME/.codex/skills/chem-draw-neo"
 
 ## 实验样例画布
 
-[全图预览](../assets/lab-canvas/预览.png)含顶部字体区和 22 张参考图。给生图 Agent 准备[整张参考图](../assets/lab-canvas/生图参考.png)（4320 × 9856）或[原尺寸 PNG](../assets/lab-canvas/实验样例画布.png)（10800 × 24640）。若整图缩放后细节难辨，可按题图配用[装置与操作](../assets/lab-canvas/02-装置与操作.png)、[电化学](../assets/lab-canvas/03-电化学.png)、[反应、曲线与谱图](../assets/lab-canvas/04-反应、曲线与谱图.png)。原题另附，依原题保留连接、标号、物料、量值、故意错误和留空。不要从样例移入答案或曲线数据。
+[全图预览](../assets/lab-canvas/预览.png)含顶部字体区和 30 张参考图。给生图 Agent 准备[整张参考图](../assets/lab-canvas/生图参考.png)（4320 × 12952）或[原尺寸 PNG](../assets/lab-canvas/实验样例画布.png)（10800 × 32380）。若整图缩放后细节难辨，可按题图配用[装置与操作](../assets/lab-canvas/02-装置与操作.png)、[电化学](../assets/lab-canvas/03-电化学.png)、[反应、曲线与谱图](../assets/lab-canvas/04-反应、曲线与谱图.png)。原题另附，依原题保留连接、标号、物料、量值、故意错误和留空。不要从样例移入答案或曲线数据。
 
 - 新排标注参照[字体区](../assets/lab-canvas/01-字体区.png)。中文用方正楷体，字母、数字和化学符号用 Times New Roman。元素符号、单位、pH 和装置标号用正体，物理量符号用斜体。复合离子的上下标左端对齐。混排按“仪器 C”“6 mL 正丁醇”“饱和 NaHCO₃ 溶液”等字样留距。竖排中文逐字直立，多行标注按语义折行。
-- 参考图 01–03 已缩小标注并改排楷体。单独取图用[回流与吸收](../assets/lab-canvas/楷体样例/01-回流与吸收.png)、[串联与集气](../assets/lab-canvas/楷体样例/02-串联与集气.png)和[三颈烧瓶](../assets/lab-canvas/楷体样例/03-三颈烧瓶.png)。参考图 04–22 的原字体与字号已经用户确认，整图等比放置，无需换字或缩字。
+- 参考图 01–03 已缩小标注并改排楷体。单独取图用[回流与吸收](../assets/lab-canvas/楷体样例/01-回流与吸收.png)、[串联与集气](../assets/lab-canvas/楷体样例/02-串联与集气.png)和[三颈烧瓶](../assets/lab-canvas/楷体样例/03-三颈烧瓶.png)。参考图 04–30 按原图等比放置，保留原有字样与字号。
 
-[文字版 SVG](../assets/lab-canvas/实验样例画布-可编辑.svg)可修改顶部字样和 01–03 的标注层，[转曲版 SVG](../assets/lab-canvas/实验样例画布.svg)固定新增字形。两版均内嵌原始 PNG。重建时在工作副本中修改[拉丁字样与尺寸](../assets/lab-canvas/源稿/字体区.json)、[中文混排与分组](../assets/lab-canvas/源稿/标注与风格.json)或[前三图标注](../assets/lab-canvas/源稿/图内标注.json)，运行 `python3 源稿/build.py`。重建覆盖同名导出文件，手改 SVG 另存。源稿用 `_{2}`、`^{2−}`、`*V*` 表示下标、上标和斜体。依赖本机 macOS 的 Times New Roman 正斜体、`~/Library/Fonts/FZKTK.TTF`、fontTools 和 PyMuPDF。
+| 编号与原图 | 分区 |
+|---|---|
+| [23 液氨与钠粒](../assets/lab-canvas/源稿/风格原图/23-液氨与钠粒.png) | 装置与操作 |
+| [24 膜电解槽对照](../assets/lab-canvas/源稿/风格原图/24-膜电解槽对照.png) | 电化学 |
+| [25 废磷酸制磷酸二氢钾](../assets/lab-canvas/源稿/风格原图/25-废磷酸制磷酸二氢钾.png) | 装置与操作 |
+| [26 反应管与坩埚](../assets/lab-canvas/源稿/风格原图/26-反应管与坩埚.png) | 装置与操作 |
+| [27 镓的电解精炼](../assets/lab-canvas/源稿/风格原图/27-镓的电解精炼.png) | 电化学 |
+| [28 三颈烧瓶与机械搅拌](../assets/lab-canvas/源稿/风格原图/28-三颈烧瓶与机械搅拌.png) | 装置与操作 |
+| [29 反应、缓冲与吸收](../assets/lab-canvas/源稿/风格原图/29-反应、缓冲与吸收.png) | 装置与操作 |
+| [30 管式炉与冷却盛接](../assets/lab-canvas/源稿/风格原图/30-管式炉与冷却盛接.png) | 装置与操作 |
+
+24 保留两幅电解槽的并排对照。27 的原图为 534 × 304 像素，仅作画风参考。
+
+[文字版 SVG](../assets/lab-canvas/实验样例画布-可编辑.svg)可修改顶部字样和 01–03 的标注层，[转曲版 SVG](../assets/lab-canvas/实验样例画布.svg)固定新增字形。两版均内嵌原始 PNG。重建时在工作副本中修改[拉丁字样与尺寸](../assets/lab-canvas/源稿/字体区.json)、[中文混排与分组](../assets/lab-canvas/源稿/标注与风格.json)或[前三图标注](../assets/lab-canvas/源稿/图内标注.json)，运行 `python3 源稿/build.py`。分组内默认同行等高，`width_weights` 可调整各图在行内分配的相对宽度，整图始终等比缩放。重建覆盖同名导出文件，手改 SVG 另存。源稿用 `_{2}`、`^{2−}`、`*V*` 表示下标、上标和斜体。依赖本机 macOS 的 Times New Roman 正斜体、`~/Library/Fonts/FZKTK.TTF`、fontTools 和 PyMuPDF。
